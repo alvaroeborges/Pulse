@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>Pulse Criative MKT | Marketing Criativo, Branding, Social Media e Tráfego Pago</title>
+    <meta name="description" content="A Pulse Criative MKT transforma criatividade, estratégia e presença digital em marcas que pulsam. Marketing criativo, branding, social media e tráfego pago.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#05030A">
+    <!-- Ajuste para o domínio final quando o site for publicado -->
+    <link rel="canonical" href="https://www.pulsecriativemkt.com.br/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Pulse Criative MKT">
+    <meta property="og:title" content="Pulse Criative MKT | Criatividade que faz sua marca pulsar">
+    <meta property="og:description" content="Marketing criativo, branding, social media e tráfego pago para marcas que querem ser vistas, lembradas e escolhidas.">
+    <meta property="og:image" content="assets/img/pulse-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Imagem principal do Hero carregada com prioridade -->
+    <link rel="preload" as="image" href="assets/img/pulse-girl.webp" type="image/webp">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+    <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+
+    <!-- ===== PRELOADER ===== -->
+    <div class="preloader" aria-hidden="true">
+        <div class="preloader__symbol">
+            <span class="pulse-ring"></span>
+            <span class="pulse-ring pulse-ring--delay"></span>
+            <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287">
+        </div>
+        <span class="preloader__text">PULSE</span>
+    </div>
+
+    <!-- Gradiente compartilhado pelos ícones sociais (Instagram / WhatsApp) -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="pulse-icon-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF1DB8"/>
+                <stop offset="50%" stop-color="#D900A8"/>
+                <stop offset="100%" stop-color="#7B20D3"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <a href="#inicio" class="logo" aria-label="Pulse Criative MKT — voltar ao início" data-i18n-attr="aria-label:logo.aria" data-logo>
+            <span class="logo__symbol">
+                <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287">
+            </span>
+            <span class="logo__word">PULSE</span>
+        </a>
+
+        <!-- Menu: horizontal no topo (desktop), fullscreen (mobile) -->
+        <nav class="nav" id="nav" aria-label="Navegação principal" data-i18n-attr="aria-label:nav.aria">
+            <ul class="nav__list">
+                <li><a class="nav__link" href="#inicio"><span class="nav__plus" aria-hidden="true">+</span><span class="nav__label" data-i18n="nav.home">Início</span><span class="nav__num" aria-hidden="true">01</span></a></li>
+                <li><a class="nav__link" href="#sobre"><span class="nav__plus" aria-hidden="true">+</span><span class="nav__label" data-i18n="nav.about">Sobre</span><span class="nav__num" aria-hidden="true">02</span></a></li>
+                <li><a class="nav__link" href="#servicos"><span class="nav__plus" aria-hidden="true">+</span><span class="nav__label" data-i18n="nav.services">Serviços</span><span class="nav__num" aria-hidden="true">03</span></a></li>
+                <li><a class="nav__link" href="#projetos"><span class="nav__plus" aria-hidden="true">+</span><span class="nav__label" data-i18n="nav.projects">Projetos</span><span class="nav__num" aria-hidden="true">04</span></a></li>
+                <li><a class="nav__link" href="#processo"><span class="nav__plus" aria-hidden="true">+</span><span class="nav__label" data-i18n="nav.process">Processo</span><span class="nav__num" aria-hidden="true">05</span></a></li>
+                <li><a class="nav__link" href="#contato"><span class="nav__plus" aria-hidden="true">+</span><span class="nav__label" data-i18n="nav.contact">Contato</span><span class="nav__num" aria-hidden="true">06</span></a></li>
+            </ul>
+            <div class="nav__footer">
+                <a href="https://www.instagram.com/pulse.criativemkt/" target="_blank" rel="noopener" data-instagram>@pulse.criativemkt ↗</a>
+                <span data-i18n="slogan">FAÇA SUA MARCA PULSAR.</span>
+            </div>
+        </nav>
+
+        <div class="header__actions">
+            <!-- Seletor de idioma (PT é o principal) -->
+            <div class="lang" data-lang-switch>
+                <button class="lang__toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Mudar idioma" data-i18n-attr="aria-label:lang.aria">
+                    <svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>
+                    </svg>
+                    <span class="lang__current">PT</span>
+                    <span class="lang__chevron" aria-hidden="true"></span>
+                </button>
+                <ul class="lang__menu" id="lang-menu">
+                    <li><button class="lang__option" type="button" lang="pt-BR" data-lang-option="pt" aria-pressed="true"><b>PT</b> Português</button></li>
+                    <li><button class="lang__option" type="button" lang="en" data-lang-option="en" aria-pressed="false"><b>EN</b> English</button></li>
+                    <li><button class="lang__option" type="button" lang="es" data-lang-option="es" aria-pressed="false"><b>ES</b> Español</button></li>
+                </ul>
+            </div>
+            <a href="https://www.instagram.com/pulse.criativemkt/" class="social-btn social-btn--sm" target="_blank" rel="noopener" data-instagram aria-label="Instagram da Pulse (@pulse.criativemkt)" data-i18n-attr="aria-label:ig.aria">
+                <svg class="social-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="18" height="18" rx="5.5"/>
+                    <circle cx="12" cy="12" r="4.2"/>
+                    <circle class="social-btn__dot" cx="17.3" cy="6.7" r="1.1"/>
+                </svg>
+            </a>
+            <a href="#contato" class="social-btn social-btn--sm" data-whatsapp-link aria-label="Fale com a Pulse pelo WhatsApp" data-i18n-attr="aria-label:wa.aria">
+                <svg class="social-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2.5 21.5Z"/>
+                    <path d="M9.1 8.4c.3-.4.6-.5 1-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.5c.2-.2.4-.2.7-.1l1.6.7c.3.1.4.3.4.5v.4c0 .4-.2.7-.5.9-.6.4-1.4.5-2.2.3-2.4-.6-4.3-2.5-4.9-4.9-.2-.8-.1-1.6.4-2.2Z"/>
+                </svg>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+                <span class="menu-toggle__plus" aria-hidden="true"></span>
+                <span class="menu-toggle__text">MENU</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- ===== HERO ===== -->
+        <section class="hero" id="inicio" aria-labelledby="hero-title">
+            <canvas class="hero__particles" aria-hidden="true"></canvas>
+
+            <div class="hero__bg" aria-hidden="true">
+                <span class="hero__glow hero__glow--purple" data-depth="0.15"></span>
+                <span class="hero__glow hero__glow--pink" data-depth="0.3"></span>
+                <svg class="hero__wave" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                    <path class="wave-base" d="M0 100 H520 L560 100 L585 40 L615 170 L645 20 L675 130 L700 100 H1440"/>
+                    <path class="wave-line wave-line--1" pathLength="100" d="M0 100 H520 L560 100 L585 40 L615 170 L645 20 L675 130 L700 100 H1440"/>
+                    <path class="wave-line wave-line--2" pathLength="100" d="M0 120 H300 L330 120 L350 80 L375 160 L400 60 L425 120 H1440"/>
+                </svg>
+            </div>
+
+            <div class="hero__inner container">
+                <div class="hero__content">
+                    <p class="eyebrow hero__eyebrow">
+                        <span class="eyebrow__dot" aria-hidden="true"></span>
+                        PULSE CRIATIVE MKT
+                    </p>
+
+                    <h1 class="hero__title" id="hero-title" data-i18n="hero.title">
+                        <span class="line"><span>Criatividade</span></span>
+                        <span class="line"><span>que faz sua</span></span>
+                        <span class="line"><span>marca <em class="text-gradient">pulsar.</em></span></span>
+                    </h1>
+
+                    <p class="hero__text" data-i18n="hero.text">
+                        Marketing criativo, branding, social media e tráfego pago
+                        para marcas que querem ser vistas, lembradas e escolhidas.
+                    </p>
+
+                    <div class="hero__actions">
+                        <a href="#contato" class="btn btn--primary" data-magnetic>
+                            <span data-i18n="hero.cta1">Quero fazer minha marca pulsar</span>
+                            <span class="btn__arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="#sobre" class="btn btn--ghost" data-magnetic>
+                            <span data-i18n="hero.cta2">Conhecer a Pulse</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero__visual">
+                    <div class="hero__orbit" data-depth="0.4" aria-hidden="true">
+                        <span class="orbit orbit--1"></span>
+                        <span class="orbit orbit--2"></span>
+                    </div>
+
+                    <figure class="hero__character" data-depth="0.12">
+                        <picture>
+                            <source srcset="assets/img/pulse-girl.webp" type="image/webp">
+                            <img src="assets/img/pulse-girl.png" alt="Pulse Girl: personagem da Pulse com camiseta preta da marca, segurando o símbolo da Pulse em neon roxo e magenta" width="767" height="868" data-i18n-attr="alt:hero.alt" fetchpriority="high" decoding="async">
+                        </picture>
+                    </figure>
+
+                    <div class="hero__chip hero__chip--1" data-depth="0.6" aria-hidden="true">Branding</div>
+                    <div class="hero__chip hero__chip--2" data-depth="0.45" aria-hidden="true" data-i18n="svc.social">Social Media</div>
+                    <div class="hero__chip hero__chip--3" data-depth="0.7" aria-hidden="true" data-i18n="svc.paid">Tráfego Pago</div>
+                </div>
+            </div>
+
+            <a href="#impacto" class="hero__scroll" aria-label="Rolar para a próxima seção" data-i18n-attr="aria-label:hero.scrollAria">
+                <span class="hero__scroll-line" aria-hidden="true"></span>
+                <span data-i18n="hero.scroll">ROLE</span>
+            </a>
+        </section>
+
+        <!-- ===== MARQUEE ===== -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee__track" data-i18n="marquee">
+                <span>Marketing Criativo</span><i>✦</i><span>Branding</span><i>✦</i><span>Social Media</span><i>✦</i><span>Tráfego Pago</span><i>✦</i>
+                <span>Marketing Criativo</span><i>✦</i><span>Branding</span><i>✦</i><span>Social Media</span><i>✦</i><span>Tráfego Pago</span><i>✦</i>
+            </div>
+        </div>
+
+        <!-- ===== IMPACTO ===== -->
+        <section class="impact" id="impacto" aria-label="Manifesto de impacto" data-i18n-attr="aria-label:impact.aria">
+            <div class="container">
+                <h2 class="impact__text" data-i18n="impact">
+                    <span class="impact__block">Não somos apenas uma agência.</span>
+                    <span class="impact__block">Somos o <em class="text-gradient">pulso</em> por trás da sua marca.</span>
+                </h2>
+            </div>
+        </section>
+
+        <!-- ===== SOBRE ===== -->
+        <section class="about" id="sobre" aria-labelledby="about-title">
+            <div class="container about__grid">
+                <div class="about__heading">
+                    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="about.eyebrow">Sobre a Pulse</span></p>
+                    <h2 class="about__title" id="about-title" data-i18n="about.title"><span class="outline">Quem</span><span>Somos</span></h2>
+                </div>
+
+                <div class="about__symbol" aria-hidden="true" data-parallax="-0.08">
+                    <span class="pulse-ring"></span>
+                    <span class="pulse-ring pulse-ring--delay"></span>
+                    <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287" decoding="async">
+                </div>
+
+                <div class="about__lead">
+                    <p class="about__big" data-i18n="about.lead">A Pulse nasceu para transformar <em class="text-gradient">ideias em presença.</em></p>
+                </div>
+
+                <div class="about__body">
+                    <p data-i18n="about.body">Criamos estratégias, identidades e experiências digitais que fazem marcas deixarem de apenas existir e começarem a <strong>ocupar espaço.</strong></p>
+                    <p class="about__note" data-i18n="about.note">Criatividade, estratégia e comunicação trabalhando no mesmo ritmo.</p>
+                    <ul class="about__tags" aria-label="Pilares" data-i18n-attr="aria-label:about.tagsAria">
+                        <li data-i18n="word.creativity">Criatividade</li>
+                        <li data-i18n="word.strategy">Estratégia</li>
+                        <li data-i18n="word.communication">Comunicação</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVIÇOS ===== -->
+        <section class="services" id="servicos" aria-labelledby="services-title">
+            <div class="container">
+                <header class="section-head">
+                    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="services.eyebrow">Serviços</span></p>
+                    <h2 class="section-title" id="services-title" data-i18n="services.title">O que fazemos</h2>
+                    <p class="section-sub" data-i18n="services.sub">Tudo o que sua marca precisa para entrar em movimento.</p>
+                </header>
+
+                <div class="services__list">
+                    <article class="service" tabindex="0" data-service="1">
+                        <span class="service__num">01</span>
+                        <h3 class="service__title" data-i18n="s1.title">Desenvolvimento<br>de Logo</h3>
+                        <p class="service__desc" data-i18n="s1.desc">Criação de logos únicos e memoráveis, que traduzem a essência da sua marca em um símbolo.</p>
+                        <span class="service__arrow" aria-hidden="true">↗</span>
+                    </article>
+                    <article class="service" tabindex="0" data-service="2">
+                        <span class="service__num">02</span>
+                        <h3 class="service__title" data-i18n="s2.title">Identidade<br>Visual</h3>
+                        <p class="service__desc" data-i18n="s2.desc">Desenvolvimento de identidade visual: cores, tipografia e elementos organizados em um sistema coerente para todos os pontos de contato.</p>
+                        <span class="service__arrow" aria-hidden="true">↗</span>
+                    </article>
+                    <article class="service" tabindex="0" data-service="3">
+                        <span class="service__num">03</span>
+                        <h3 class="service__title" data-i18n="s3.title">Tráfego<br>Pago</h3>
+                        <p class="service__desc" data-i18n="s3.desc">Campanhas orientadas por dados para ampliar alcance, gerar oportunidades e acelerar resultados.</p>
+                        <span class="service__arrow" aria-hidden="true">↗</span>
+                    </article>
+                    <article class="service" tabindex="0" data-service="4">
+                        <span class="service__num">04</span>
+                        <h3 class="service__title" data-i18n="s4.title">Social<br>Media</h3>
+                        <p class="service__desc" data-i18n="s4.desc">Conteúdo estratégico, direção criativa e presença digital pensada para gerar conexão e relevância.</p>
+                        <span class="service__arrow" aria-hidden="true">↗</span>
+                    </article>
+                    <article class="service" tabindex="0" data-service="5">
+                        <span class="service__num">05</span>
+                        <h3 class="service__title" data-i18n="s5.title">Filmmaker</h3>
+                        <p class="service__desc" data-i18n="s5.desc">Vídeos criativos para campanhas, redes sociais e conteúdos institucionais que contam a história da sua marca.</p>
+                        <span class="service__arrow" aria-hidden="true">↗</span>
+                    </article>
+                    <article class="service" tabindex="0" data-service="6">
+                        <span class="service__num">06</span>
+                        <h3 class="service__title" data-i18n="s6.title">Imagens<br>de Drone</h3>
+                        <p class="service__desc" data-i18n="s6.desc">Fotos e vídeos aéreos que mostram sua marca, seu espaço ou seu evento de um ângulo impactante.</p>
+                        <span class="service__arrow" aria-hidden="true">↗</span>
+                    </article>
+                    <article class="service" tabindex="0" data-service="7">
+                        <span class="service__num">07</span>
+                        <h3 class="service__title" data-i18n="s7.title">Marketing<br>Digital</h3>
+                        <p class="service__desc" data-i18n="s7.desc">Estratégias digitais integradas para atrair, engajar e converter o público certo.</p>
+                        <span class="service__arrow" aria-hidden="true">↗</span>
+                    </article>
+                    <article class="service" tabindex="0" data-service="8">
+                        <span class="service__num">08</span>
+                        <h3 class="service__title" data-i18n="s8.title">Branding</h3>
+                        <p class="service__desc" data-i18n="s8.desc">Construção de identidade, posicionamento e presença visual para marcas que querem ser reconhecidas.</p>
+                        <span class="service__arrow" aria-hidden="true">↗</span>
+                    </article>
+                    <article class="service" tabindex="0" data-service="9">
+                        <span class="service__num">09</span>
+                        <h3 class="service__title" data-i18n="s9.title">Web<br>Sites</h3>
+                        <p class="service__desc" data-i18n="s9.desc">Sites modernos, rápidos e responsivos, pensados para apresentar sua marca e gerar oportunidades.</p>
+                        <span class="service__arrow" aria-hidden="true">↗</span>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Elemento que segue o mouse ao passar pelos serviços (desktop) -->
+            <div class="service-preview" aria-hidden="true">
+                <div class="service-preview__inner">
+                    <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287" decoding="async">
+                    <span class="service-preview__label">01</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MASCOTE / AVATAR ===== -->
+        <section class="avatar" id="mascote" aria-labelledby="avatar-title">
+            <div class="container avatar__grid">
+                <div class="avatar__visual">
+                    <span class="avatar__halo" aria-hidden="true"></span>
+                    <figure class="avatar__figure">
+                        <picture>
+                            <source srcset="assets/img/pulse-avatar.webp" type="image/webp">
+                            <img src="assets/img/pulse-avatar.png" alt="Pulse Avatar: mascote 3D da Pulse com headset, cabeça com o símbolo da marca e tênis, fazendo gesto de apontar" width="791" height="841" decoding="async" data-i18n-attr="alt:avatar.alt">
+                        </picture>
+                    </figure>
+                </div>
+
+                <div class="avatar__content">
+                    <ul class="avatar__formula" aria-label="Criatividade mais tecnologia mais estratégia" data-i18n-attr="aria-label:avatar.formulaAria">
+                        <li data-i18n="word.creativity">Criatividade</li>
+                        <li aria-hidden="true">+</li>
+                        <li data-i18n="word.technology">Tecnologia</li>
+                        <li aria-hidden="true">+</li>
+                        <li data-i18n="word.strategy">Estratégia</li>
+                    </ul>
+                    <h2 class="avatar__title" id="avatar-title" data-i18n="avatar.title">Sua marca não precisa falar mais alto. <em class="text-gradient">Precisa falar melhor.</em></h2>
+                    <a href="#contato" class="btn btn--ghost" data-magnetic>
+                        <span data-i18n="btn.talk">Vamos conversar</span>
+                        <span class="btn__arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROCESSO ===== -->
+        <section class="process" id="processo" aria-labelledby="process-title">
+            <div class="container">
+                <header class="section-head">
+                    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="process.eyebrow">Como trabalhamos</span></p>
+                    <h2 class="section-title" id="process-title" data-i18n="process.title">Nosso <em class="text-gradient">processo</em></h2>
+                </header>
+
+                <div class="process__track">
+                    <svg class="process__wave" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="process__wave-bg" d="M0 60 H70 L85 60 L100 20 L115 100 L130 60 H270 L285 60 L300 20 L315 100 L330 60 H470 L485 60 L500 20 L515 100 L530 60 H670 L685 60 L700 20 L715 100 L730 60 H870 L885 60 L900 20 L915 100 L930 60 H1000"/>
+                        <path class="process__wave-fill" pathLength="1" d="M0 60 H70 L85 60 L100 20 L115 100 L130 60 H270 L285 60 L300 20 L315 100 L330 60 H470 L485 60 L500 20 L515 100 L530 60 H670 L685 60 L700 20 L715 100 L730 60 H870 L885 60 L900 20 L915 100 L930 60 H1000"/>
+                    </svg>
+
+                    <ol class="process__steps">
+                        <li class="step"><span class="step__node" aria-hidden="true"></span><span class="step__num">01</span><h3 class="step__title" data-i18n="step1.title">Imersão</h3><p data-i18n="step1.text">Entendemos sua marca, mercado e objetivo.</p></li>
+                        <li class="step"><span class="step__node" aria-hidden="true"></span><span class="step__num">02</span><h3 class="step__title" data-i18n="word.strategy">Estratégia</h3><p data-i18n="step2.text">Transformamos informação em direção.</p></li>
+                        <li class="step"><span class="step__node" aria-hidden="true"></span><span class="step__num">03</span><h3 class="step__title" data-i18n="word.creativity">Criatividade</h3><p data-i18n="step3.text">Criamos conceitos capazes de gerar atenção.</p></li>
+                        <li class="step"><span class="step__node" aria-hidden="true"></span><span class="step__num">04</span><h3 class="step__title" data-i18n="step4.title">Execução</h3><p data-i18n="step4.text">Transformamos estratégia em conteúdo e campanhas.</p></li>
+                        <li class="step"><span class="step__node" aria-hidden="true"></span><span class="step__num">05</span><h3 class="step__title">Performance</h3><p data-i18n="step5.text">Medimos, aprendemos e evoluímos.</p></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJETOS ===== -->
+        <section class="projects" id="projetos" aria-labelledby="projects-title">
+            <div class="container">
+                <header class="section-head section-head--split">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="projects.eyebrow">Portfólio</span></p>
+                        <h2 class="section-title" id="projects-title" data-i18n="projects.title">Projetos que <em class="text-gradient">pulsam</em></h2>
+                    </div>
+                    <p class="section-sub" data-i18n="projects.sub">Um espaço para cada serviço da Pulse. Os itens abaixo são marcadores de posição e serão substituídos pelos projetos reais.</p>
+                </header>
+
+                <!--
+                    COMO ADICIONAR UM PROJETO
+                    1. Copie um bloco <article class="project">…</article>.
+                    2. Troque o conteúdo de .project__media por:
+                       <img src="assets/img/projetos/nome.webp" alt="Descrição" decoding="async">
+                    3. Preencha CLIENTE, CATEGORIA e ANO, e mantenha data-category com o serviço
+                       (logo, identidade, trafego, social, filmmaker, drone, digital, branding, sites).
+                    4. Remova a classe "project--placeholder".
+                    Edite também o selo em data-badge (ou remova project--placeholder).
+                    Tamanhos disponíveis: project--large, project--tall, project--wide, project--full (ou sem modificador).
+                -->
+                <!-- Filtro por serviço (data-filter deve ser igual ao data-category dos projetos) -->
+                <div class="projects__filter" role="group" aria-label="Filtrar projetos por serviço" data-i18n-attr="aria-label:projects.filterAria">
+                    <button class="filter-btn" type="button" data-filter="all" aria-pressed="true" data-i18n="projects.all">Todos</button>
+                    <button class="filter-btn" type="button" data-filter="logo" aria-pressed="false" data-i18n="cat.logo">Desenvolvimento de Logo</button>
+                    <button class="filter-btn" type="button" data-filter="identidade" aria-pressed="false" data-i18n="cat.identity">Identidade Visual</button>
+                    <button class="filter-btn" type="button" data-filter="trafego" aria-pressed="false" data-i18n="svc.paid">Tráfego Pago</button>
+                    <button class="filter-btn" type="button" data-filter="social" aria-pressed="false" data-i18n="svc.social">Social Media</button>
+                    <button class="filter-btn" type="button" data-filter="filmmaker" aria-pressed="false" data-i18n="cat.film">Filmmaker</button>
+                    <button class="filter-btn" type="button" data-filter="drone" aria-pressed="false" data-i18n="cat.drone">Imagens de Drone</button>
+                    <button class="filter-btn" type="button" data-filter="digital" aria-pressed="false" data-i18n="cat.digital">Marketing Digital</button>
+                    <button class="filter-btn" type="button" data-filter="branding" aria-pressed="false">Branding</button>
+                    <button class="filter-btn" type="button" data-filter="sites" aria-pressed="false" data-i18n="cat.web">Criação de Sites</button>
+                </div>
+
+                <div class="projects__grid">
+                    <article class="project project--large project--placeholder" data-category="logo">
+                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                            <div class="project__placeholder project__placeholder--a" data-parallax-media>
+                                <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287" decoding="async">
+                                <span data-i18n="project.soon">Projeto em breve</span>
+                            </div>
+                        </div>
+                        <dl class="project__meta">
+                            <div><dt data-i18n="project.client">Cliente</dt><dd data-i18n="project.tbd">Em breve</dd></div>
+                            <div><dt data-i18n="project.category">Categoria</dt><dd data-i18n="cat.logo">Desenvolvimento de Logo</dd></div>
+                            <div><dt data-i18n="project.year">Ano</dt><dd>—</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="project project--tall project--placeholder" data-category="identidade">
+                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                            <div class="project__placeholder project__placeholder--b" data-parallax-media>
+                                <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287" decoding="async">
+                                <span data-i18n="project.soon">Projeto em breve</span>
+                            </div>
+                        </div>
+                        <dl class="project__meta">
+                            <div><dt data-i18n="project.client">Cliente</dt><dd data-i18n="project.tbd">Em breve</dd></div>
+                            <div><dt data-i18n="project.category">Categoria</dt><dd data-i18n="cat.identity">Identidade Visual</dd></div>
+                            <div><dt data-i18n="project.year">Ano</dt><dd>—</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="project project--placeholder" data-category="trafego">
+                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                            <div class="project__placeholder project__placeholder--c" data-parallax-media>
+                                <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287" decoding="async">
+                                <span data-i18n="project.soon">Projeto em breve</span>
+                            </div>
+                        </div>
+                        <dl class="project__meta">
+                            <div><dt data-i18n="project.client">Cliente</dt><dd data-i18n="project.tbd">Em breve</dd></div>
+                            <div><dt data-i18n="project.category">Categoria</dt><dd data-i18n="svc.paid">Tráfego Pago</dd></div>
+                            <div><dt data-i18n="project.year">Ano</dt><dd>—</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="project project--wide project--placeholder" data-category="social">
+                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                            <div class="project__placeholder project__placeholder--d" data-parallax-media>
+                                <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287" decoding="async">
+                                <span data-i18n="project.soon">Projeto em breve</span>
+                            </div>
+                        </div>
+                        <dl class="project__meta">
+                            <div><dt data-i18n="project.client">Cliente</dt><dd data-i18n="project.tbd">Em breve</dd></div>
+                            <div><dt data-i18n="project.category">Categoria</dt><dd data-i18n="svc.social">Social Media</dd></div>
+                            <div><dt data-i18n="project.year">Ano</dt><dd>—</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="project project--large project--placeholder" data-category="filmmaker">
+                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                            <div class="project__placeholder project__placeholder--b" data-parallax-media>
+                                <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287" decoding="async">
+                                <span data-i18n="project.soon">Projeto em breve</span>
+                            </div>
+                        </div>
+                        <dl class="project__meta">
+                            <div><dt data-i18n="project.client">Cliente</dt><dd data-i18n="project.tbd">Em breve</dd></div>
+                            <div><dt data-i18n="project.category">Categoria</dt><dd data-i18n="cat.film">Filmmaker</dd></div>
+                            <div><dt data-i18n="project.year">Ano</dt><dd>—</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="project project--tall project--placeholder" data-category="drone">
+                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                            <div class="project__placeholder project__placeholder--a" data-parallax-media>
+                                <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287" decoding="async">
+                                <span data-i18n="project.soon">Projeto em breve</span>
+                            </div>
+                        </div>
+                        <dl class="project__meta">
+                            <div><dt data-i18n="project.client">Cliente</dt><dd data-i18n="project.tbd">Em breve</dd></div>
+                            <div><dt data-i18n="project.category">Categoria</dt><dd data-i18n="cat.drone">Imagens de Drone</dd></div>
+                            <div><dt data-i18n="project.year">Ano</dt><dd>—</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="project project--placeholder" data-category="digital">
+                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                            <div class="project__placeholder project__placeholder--d" data-parallax-media>
+                                <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287" decoding="async">
+                                <span data-i18n="project.soon">Projeto em breve</span>
+                            </div>
+                        </div>
+                        <dl class="project__meta">
+                            <div><dt data-i18n="project.client">Cliente</dt><dd data-i18n="project.tbd">Em breve</dd></div>
+                            <div><dt data-i18n="project.category">Categoria</dt><dd data-i18n="cat.digital">Marketing Digital</dd></div>
+                            <div><dt data-i18n="project.year">Ano</dt><dd>—</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="project project--wide project--placeholder" data-category="branding">
+                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                            <div class="project__placeholder project__placeholder--c" data-parallax-media>
+                                <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287" decoding="async">
+                                <span data-i18n="project.soon">Projeto em breve</span>
+                            </div>
+                        </div>
+                        <dl class="project__meta">
+                            <div><dt data-i18n="project.client">Cliente</dt><dd data-i18n="project.tbd">Em breve</dd></div>
+                            <div><dt data-i18n="project.category">Categoria</dt><dd>Branding</dd></div>
+                            <div><dt data-i18n="project.year">Ano</dt><dd>—</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="project project--full project--placeholder" data-category="sites">
+                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                            <div class="project__placeholder project__placeholder--a" data-parallax-media>
+                                <img src="assets/img/pulse-symbol.webp" alt="" width="294" height="287" decoding="async">
+                                <span data-i18n="project.soon">Projeto em breve</span>
+                            </div>
+                        </div>
+                        <dl class="project__meta">
+                            <div><dt data-i18n="project.client">Cliente</dt><dd data-i18n="project.tbd">Em breve</dd></div>
+                            <div><dt data-i18n="project.category">Categoria</dt><dd data-i18n="cat.web">Criação de Sites</dd></div>
+                            <div><dt data-i18n="project.year">Ano</dt><dd>—</dd></div>
+                        </dl>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MANIFESTO ===== -->
+        <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+            <svg class="manifesto__lines" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 300 C 240 180, 480 420, 720 300 S 1200 180, 1440 300"/>
+                <path d="M0 340 C 240 460, 480 220, 720 340 S 1200 460, 1440 340"/>
+                <path d="M0 260 C 300 160, 520 380, 760 250 S 1180 140, 1440 260"/>
+            </svg>
+
+            <h2 class="visually-hidden" id="manifesto-title" data-i18n="manifesto.title">Ideias não existem para ficar paradas. Elas precisam pulsar.</h2>
+
+            <!-- Letreiro: cada frase aparece 2x para o loop ficar contínuo -->
+            <div class="manifesto__rows" aria-hidden="true">
+                <div class="manifesto__row">
+                    <div class="manifesto__track">
+                        <span data-i18n="manifesto.row1">Ideias não existem<i>✦</i>Ideias não existem<i>✦</i></span>
+                        <span data-i18n="manifesto.row1">Ideias não existem<i>✦</i>Ideias não existem<i>✦</i></span>
+                    </div>
+                </div>
+                <div class="manifesto__row manifesto__row--outline manifesto__row--reverse">
+                    <div class="manifesto__track">
+                        <span data-i18n="manifesto.row2">para ficar paradas.<i>✦</i>para ficar paradas.<i>✦</i></span>
+                        <span data-i18n="manifesto.row2">para ficar paradas.<i>✦</i>para ficar paradas.<i>✦</i></span>
+                    </div>
+                </div>
+                <div class="manifesto__row manifesto__row--gradient manifesto__row--slow">
+                    <div class="manifesto__track">
+                        <span data-i18n="manifesto.row3">Elas precisam pulsar.<i>✦</i>Elas precisam pulsar.<i>✦</i></span>
+                        <span data-i18n="manifesto.row3">Elas precisam pulsar.<i>✦</i>Elas precisam pulsar.<i>✦</i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DIFERENCIAIS ===== -->
+        <section class="pillars" id="diferenciais" aria-labelledby="pillars-title">
+            <div class="container">
+                <header class="section-head">
+                    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="pillars.eyebrow">Diferenciais</span></p>
+                    <h2 class="section-title" id="pillars-title" data-i18n="pillars.title">Por que <em class="text-gradient">Pulse?</em></h2>
+                </header>
+
+                <div class="pillars__list">
+                    <article class="pillar">
+                        <div class="pillar__inner">
+                            <span class="pillar__num" aria-hidden="true">01</span>
+                            <span class="pillar__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2v.2h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg>
+                            </span>
+                            <h3 class="pillar__title" data-i18n="word.creativity">Criatividade</h3>
+                            <p class="pillar__text" data-i18n="pillar1.text">Pensamos além do óbvio.</p>
+                        </div>
+                    </article>
+                    <article class="pillar">
+                        <div class="pillar__inner">
+                            <span class="pillar__num" aria-hidden="true">02</span>
+                            <span class="pillar__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>
+                            </span>
+                            <h3 class="pillar__title" data-i18n="word.strategy">Estratégia</h3>
+                            <p class="pillar__text" data-i18n="pillar2.text">Criatividade precisa de direção.</p>
+                        </div>
+                    </article>
+                    <article class="pillar">
+                        <div class="pillar__inner">
+                            <span class="pillar__num" aria-hidden="true">03</span>
+                            <span class="pillar__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 15.5c.3-1.1.5-2.3.5-3.5a6 6 0 0 1 9-5.2"/><path d="M8.5 8.5A5 5 0 0 1 17 12v1.5c0 1.5-.2 3-.7 4.4"/><path d="M12 11v3a8 8 0 0 1-1.5 4.5"/><path d="M14 13.5c0 2.6-.6 5-1.8 7"/></svg>
+                            </span>
+                            <h3 class="pillar__title" data-i18n="word.identity">Identidade</h3>
+                            <p class="pillar__text" data-i18n="pillar3.text">Sua marca precisa ser reconhecida.</p>
+                        </div>
+                    </article>
+                    <article class="pillar">
+                        <div class="pillar__inner">
+                            <span class="pillar__num" aria-hidden="true">04</span>
+                            <span class="pillar__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/><path d="M15 7h5v5"/></svg>
+                            </span>
+                            <h3 class="pillar__title">Performance</h3>
+                            <p class="pillar__text" data-i18n="pillar4.text">Atenção é boa.<br><strong>Resultado é melhor.</strong></p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA FINAL ===== -->
+        <section class="cta" id="cta" aria-labelledby="cta-title">
+            <div class="cta__pulse" aria-hidden="true">
+                <span class="pulse-ring"></span>
+                <span class="pulse-ring pulse-ring--delay"></span>
+                <span class="pulse-ring pulse-ring--delay-2"></span>
+            </div>
+            <div class="container cta__inner">
+                <h2 class="cta__title" id="cta-title" data-i18n="cta.title">Pronto para fazer sua marca <em class="text-gradient">pulsar?</em></h2>
+                <p class="cta__text" data-i18n="cta.text">Vamos transformar sua próxima ideia em uma experiência que as pessoas lembram.</p>
+                <div class="cta__actions">
+                    <a href="#contato" class="btn btn--primary btn--xl" data-magnetic data-whatsapp-link>
+                        <span data-i18n="btn.talk">Vamos conversar</span>
+                        <span class="btn__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="https://www.instagram.com/pulse.criativemkt/" class="btn btn--ghost btn--xl" target="_blank" rel="noopener" data-magnetic data-instagram>
+                        <span>Instagram</span>
+                        <span class="btn__arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+                <p class="cta__handle">
+                    <a href="https://www.instagram.com/pulse.criativemkt/" target="_blank" rel="noopener" data-instagram>@pulse.criativemkt</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== CONTATO ===== -->
+        <section class="contact" id="contato" aria-labelledby="contact-title">
+            <div class="container contact__grid">
+                <div class="contact__intro">
+                    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="contact.eyebrow">Contato</span></p>
+                    <h2 class="contact__title" id="contact-title" data-i18n="contact.title">Vamos criar algo que <em class="text-gradient">pulse.</em></h2>
+                    <p class="contact__text" data-i18n="contact.text">Conte sobre a sua marca e o seu momento. A gente responde com o próximo passo.</p>
+                </div>
+
+                <form class="form" id="contact-form" novalidate>
+                    <div class="field">
+                        <input class="field__input" type="text" id="nome" name="nome" autocomplete="name" placeholder=" " required>
+                        <label class="field__label" for="nome" data-i18n="form.name">Nome *</label>
+                        <span class="field__error" aria-live="polite"></span>
+                    </div>
+                    <div class="field">
+                        <input class="field__input" type="text" id="empresa" name="empresa" autocomplete="organization" placeholder=" ">
+                        <label class="field__label" for="empresa" data-i18n="form.company">Empresa</label>
+                        <span class="field__error" aria-live="polite"></span>
+                    </div>
+                    <div class="field">
+                        <input class="field__input" type="email" id="email" name="email" autocomplete="email" placeholder=" " required>
+                        <label class="field__label" for="email" data-i18n="form.email">E-mail *</label>
+                        <span class="field__error" aria-live="polite"></span>
+                    </div>
+                    <div class="field">
+                        <input class="field__input" type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder=" " required>
+                        <label class="field__label" for="whatsapp">WhatsApp *</label>
+                        <span class="field__error" aria-live="polite"></span>
+                    </div>
+                    <div class="field field--full">
+                        <textarea class="field__input field__input--area" id="mensagem" name="mensagem" rows="3" placeholder=" " required></textarea>
+                        <label class="field__label" for="mensagem" data-i18n="form.message">Conte um pouco sobre seu projeto *</label>
+                        <span class="field__error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form__footer field--full">
+                        <button type="submit" class="btn btn--primary" data-magnetic>
+                            <span class="btn__text" data-i18n="form.submit">Enviar projeto</span>
+                            <span class="btn__arrow" aria-hidden="true">→</span>
+                        </button>
+                        <p class="form__status" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__word" aria-hidden="true" data-logo>PULSE</p>
+            <p class="footer__services" data-i18n="footer.services">Marketing Criativo • Branding • Social Media • Tráfego Pago</p>
+
+            <div class="footer__bottom">
+                <ul class="footer__links">
+                    <li><a href="https://www.instagram.com/pulse.criativemkt/" target="_blank" rel="noopener" data-instagram>Instagram ↗</a></li>
+                    <li><a href="#contato" data-whatsapp-link>WhatsApp</a></li>
+                    <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+                </ul>
+                <a class="footer__handle" href="https://www.instagram.com/pulse.criativemkt/" target="_blank" rel="noopener" data-instagram>@pulse.criativemkt</a>
+                <p class="footer__copy">PULSE © 2026</p>
+                <p class="footer__slogan" data-i18n="slogan">FAÇA SUA MARCA PULSAR.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast (usado no easter egg) -->
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

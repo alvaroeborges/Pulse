@@ -1,0 +1,797 @@
+/* ==========================================================================
+   PULSE CRIATIVE MKT — script.js
+   Módulos: CONFIG · UTILS · IDIOMAS · PRELOADER · MENU · MAGNETIC
+            SMOOTH SCROLL · HERO (partículas + parallax)
+            PARALLAX NO SCROLL · SERVIÇOS · MASCOTE · PORTFÓLIO · PILARES · LINKS
+            FORMULÁRIO · EASTER EGG
+   ========================================================================== */
+
+'use strict';
+
+/* ==========================================================================
+   CONFIGURAÇÕES EDITÁVEIS
+   Preencha aqui os dados reais da empresa.
+   ========================================================================== */
+
+// Número do WhatsApp: somente dígitos, com DDI + DDD. Ex.: "5511999999999"
+const whatsappNumber = "5534991338144"; // (34) 99133-8144
+
+const CONFIG = {
+    whatsapp: whatsappNumber,
+    // A mensagem inicial do WhatsApp fica em js/i18n.js (chave "wa.message"), uma por idioma.
+    instagram: "https://www.instagram.com/pulse.criativemkt/",
+    email: "",
+
+    // Envio do formulário (prioridade: endpoint → WhatsApp → e-mail → demonstração)
+    // endpoint: URL de uma API/backend que receba POST em JSON (ex.: Formspree, função serverless).
+    form: {
+        endpoint: ""
+    }
+};
+
+
+/* ==========================================================================
+   UTILS
+   ========================================================================== */
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+const lerp = (start, end, amount) => start + (end - start) * amount;
+
+/** Progresso (0 → 1) de um elemento atravessando a viewport. */
+function getProgress(element, startOffset = 1, endOffset = 0) {
+    const rect = element.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const start = vh * startOffset;
+    const end = vh * endOffset - rect.height;
+    return clamp((start - rect.top) / (start - end), 0, 1);
+}
+
+/** Mouse normalizado (-1 → 1) em relação ao centro da tela. */
+const mouse = { x: 0, y: 0, clientX: 0, clientY: 0 };
+
+window.addEventListener('pointermove', (event) => {
+    mouse.clientX = event.clientX;
+    mouse.clientY = event.clientY;
+    mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = (event.clientY / window.innerHeight) * 2 - 1;
+}, { passive: true });
+
+const toast = (() => {
+    const element = $('.toast');
+    let timer;
+    return (message) => {
+        element.textContent = message;
+        element.classList.add('is-visible');
+        clearTimeout(timer);
+        timer = setTimeout(() => element.classList.remove('is-visible'), 3200);
+    };
+})();
+
+document.documentElement.classList.add('js');
+
+
+/* ==========================================================================
+   IDIOMAS (PT-BR principal · EN · ES)
+   Textos em português ficam no HTML; EN/ES ficam em js/i18n.js.
+   ========================================================================== */
+const LANGUAGES = {
+    pt: { html: 'pt-BR', label: 'PT' },
+    en: { html: 'en', label: 'EN' },
+    es: { html: 'es', label: 'ES' }
+};
+const DEFAULT_LANG = 'pt';
+const LANG_STORAGE_KEY = 'pulse-lang';
+
+let currentLang = DEFAULT_LANG;
+const originalHTML = new Map();   // elemento → HTML original (português)
+const originalAttrs = new Map();  // elemento → { atributo: valor original }
+const originalMeta = {};
+
+/** Texto traduzido de uma chave (cai para o português se faltar). */
+function t(key) {
+    const dict = TRANSLATIONS[currentLang] || {};
+    return dict[key] ?? TRANSLATIONS.pt[key] ?? key;
+}
+
+/** "aria-label:chave; alt:outra" → [['aria-label', 'chave'], ['alt', 'outra']] */
+const parseAttrMap = (element) => element.dataset.i18nAttr
+    .split(';')
+    .map((pair) => pair.split(':').map((part) => part.trim()))
+    .filter(([attr, key]) => attr && key);
+
+function applyLanguage(lang) {
+    currentLang = LANGUAGES[lang] ? lang : DEFAULT_LANG;
+    const dict = currentLang === DEFAULT_LANG ? {} : TRANSLATIONS[currentLang];
+
+    $$('[data-i18n]').forEach((element) => {
+        const html = dict[element.dataset.i18n] ?? originalHTML.get(element);
+        if (element.innerHTML !== html) element.innerHTML = html;
+    });
+
+    $$('[data-i18n-attr]').forEach((element) => {
+        parseAttrMap(element).forEach(([attr, key]) => {
+            element.setAttribute(attr, dict[key] ?? originalAttrs.get(element)[attr]);
+        });
+    });
+
+    document.documentElement.lang = LANGUAGES[currentLang].html;
+    document.title = dict['meta.title'] ?? originalMeta.title;
+    $('meta[name="description"]').content = dict['meta.description'] ?? originalMeta.description;
+
+    try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch { /* modo privado */ }
+
+    // Avisa os outros módulos (palavras do impacto, formulário, links…)
+    document.dispatchEvent(new CustomEvent('pulse:language', { detail: { lang: currentLang } }));
+}
+
+function initI18n() {
+    // Guarda os textos originais em português antes de qualquer alteração
+    $$('[data-i18n]').forEach((element) => originalHTML.set(element, element.innerHTML));
+    $$('[data-i18n-attr]').forEach((element) => {
+        const attrs = {};
+        parseAttrMap(element).forEach(([attr]) => { attrs[attr] = element.getAttribute(attr) ?? ''; });
+        originalAttrs.set(element, attrs);
+    });
+    originalMeta.title = document.title;
+    originalMeta.description = $('meta[name="description"]').content;
+
+    // Seletor de idioma
+    const switcher = $('[data-lang-switch]');
+    const toggle = $('.lang__toggle', switcher);
+    const current = $('.lang__current', switcher);
+    const options = $$('[data-lang-option]', switcher);
+
+    const setOpen = (open) => {
+        switcher.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => setOpen(!switcher.classList.contains('is-open')));
+
+    options.forEach((option) => option.addEventListener('click', () => {
+        applyLanguage(option.dataset.langOption);
+        setOpen(false);
+        toggle.focus();
+    }));
+
+    document.addEventListener('click', (event) => {
+        if (!switcher.contains(event.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && switcher.classList.contains('is-open')) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+
+    document.addEventListener('pulse:language', () => {
+        current.textContent = LANGUAGES[currentLang].label;
+        options.forEach((option) => {
+            option.setAttribute('aria-pressed', String(option.dataset.langOption === currentLang));
+        });
+    });
+
+    // Idioma salvo da última visita (padrão: português)
+    let saved = DEFAULT_LANG;
+    try { saved = localStorage.getItem(LANG_STORAGE_KEY) || DEFAULT_LANG; } catch { /* modo privado */ }
+    if (saved !== DEFAULT_LANG) applyLanguage(saved);
+}
+
+
+/* ==========================================================================
+   PRELOADER
+   ========================================================================== */
+function initPreloader() {
+    const minTime = prefersReducedMotion ? 0 : 900;
+    const startedAt = performance.now();
+
+    const finish = () => {
+        const wait = Math.max(0, minTime - (performance.now() - startedAt));
+        setTimeout(() => {
+            document.body.classList.remove('is-loading');
+            // Pequeno atraso para a entrada do Hero acontecer com o preloader saindo
+            requestAnimationFrame(() => document.body.classList.add('is-loaded'));
+        }, wait);
+    };
+
+    if (document.readyState === 'complete') finish();
+    else window.addEventListener('load', finish, { once: true });
+
+    // Segurança: nunca prender o usuário no preloader
+    setTimeout(finish, 3000);
+}
+
+
+/* ==========================================================================
+   MENU (Expanding Label + fullscreen mobile)
+   ========================================================================== */
+function initMenu() {
+    const toggle = $('.menu-toggle');
+    const nav = $('#nav');
+    const links = $$('.nav__link');
+    const header = $('.header');
+
+    const setOpen = (open) => {
+        nav.classList.toggle('is-open', open);
+        document.body.classList.toggle('menu-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', t(open ? 'menu.close' : 'menu.open'));
+        if (open) links[0].focus({ preventScroll: true });
+    };
+
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+
+    links.forEach((link) => link.addEventListener('click', () => {
+        if (nav.classList.contains('is-open')) setOpen(false);
+    }));
+
+    const updateToggleLabel = () => {
+        toggle.setAttribute('aria-label', t(nav.classList.contains('is-open') ? 'menu.close' : 'menu.open'));
+    };
+    updateToggleLabel(); // o idioma salvo já foi aplicado por initI18n()
+    document.addEventListener('pulse:language', updateToggleLabel);
+
+    // Fecha o menu fullscreen se a tela for redimensionada para desktop
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', (event) => {
+        if (event.matches) setOpen(false);
+    });
+
+    // Header com fundo após rolar
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Link ativo conforme a seção visível
+    const sections = links
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((link) => {
+                const isActive = link.getAttribute('href') === `#${entry.target.id}`;
+                link.classList.toggle('is-active', isActive);
+                if (isActive) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    sections.forEach((section) => observer.observe(section));
+}
+
+
+/* ==========================================================================
+   BOTÕES MAGNÉTICOS
+   ========================================================================== */
+function initMagnetic() {
+    if (!hasFinePointer || prefersReducedMotion) return;
+
+    $$('[data-magnetic]').forEach((element) => {
+        const strength = 0.3;
+
+        element.addEventListener('pointermove', (event) => {
+            const rect = element.getBoundingClientRect();
+            const x = event.clientX - (rect.left + rect.width / 2);
+            const y = event.clientY - (rect.top + rect.height / 2);
+            element.style.transform = `translate3d(${x * strength}px, ${y * strength}px, 0)`;
+        });
+
+        element.addEventListener('pointerleave', () => {
+            element.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+            element.style.transform = '';
+            setTimeout(() => { element.style.transition = ''; }, 600);
+        });
+    });
+}
+
+
+/* ==========================================================================
+   SMOOTH SCROLL
+   ========================================================================== */
+function initSmoothScroll() {
+    $$('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (event) => {
+            const id = anchor.getAttribute('href');
+            if (id === '#' || id.length < 2) return;
+
+            const target = document.querySelector(id);
+            if (!target) return;
+
+            event.preventDefault();
+            const headerHeight = $('.header').offsetHeight;
+            const top = target.getBoundingClientRect().top + window.scrollY - (id === '#inicio' ? 0 : headerHeight * 0.5);
+
+            window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+
+            // Acessibilidade: move o foco para a seção de destino
+            if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
+            history.replaceState(null, '', id);
+        });
+    });
+}
+
+
+/* ==========================================================================
+   HERO — partículas (canvas) e parallax com o mouse
+   ========================================================================== */
+function initHeroParticles() {
+    const canvas = $('.hero__particles');
+    if (!canvas || prefersReducedMotion) return;
+
+    const ctx = canvas.getContext('2d');
+    const colors = ['255, 29, 184', '123, 32, 211', '217, 0, 168', '255, 255, 255'];
+    let particles = [];
+    let width = 0;
+    let height = 0;
+    let running = false;
+    let frameId = null;
+
+    const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.offsetWidth;
+        height = canvas.offsetHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = width < 768 ? 35 : 75;
+        particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.6 + 0.4,
+            vy: -(Math.random() * 0.35 + 0.08),
+            vx: (Math.random() - 0.5) * 0.15,
+            alpha: Math.random() * 0.6 + 0.2,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+    };
+
+    const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach((p) => {
+            p.x += p.vx + mouse.x * 0.15;
+            p.y += p.vy;
+            if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+            ctx.shadowBlur = p.r * 6;
+            ctx.shadowColor = `rgba(${p.color}, 0.8)`;
+            ctx.fill();
+        });
+
+        frameId = requestAnimationFrame(draw);
+    };
+
+    const start = () => { if (!running) { running = true; draw(); } };
+    const stop = () => { running = false; cancelAnimationFrame(frameId); };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Só anima enquanto o Hero está visível
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()))
+        .observe(canvas);
+}
+
+function initHeroParallax() {
+    if (!hasFinePointer || prefersReducedMotion) return;
+
+    const layers = $$('.hero [data-depth]');
+    const hero = $('.hero');
+    const current = { x: 0, y: 0 };
+    let visible = true;
+
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(hero);
+
+    const render = () => {
+        if (visible) {
+            current.x = lerp(current.x, mouse.x, 0.06);
+            current.y = lerp(current.y, mouse.y, 0.06);
+            layers.forEach((layer) => {
+                const depth = parseFloat(layer.dataset.depth);
+                layer.style.transform = `translate3d(${current.x * depth * -40}px, ${current.y * depth * -30}px, 0)`;
+            });
+        }
+        requestAnimationFrame(render);
+    };
+    requestAnimationFrame(render);
+}
+
+
+/* ==========================================================================
+   PARALLAX NO SCROLL
+   - símbolo da seção Sobre e mídias dos projetos
+   (o conteúdo aparece todo de uma vez; aqui é só profundidade)
+   ========================================================================== */
+function initScrollParallax() {
+    if (prefersReducedMotion) return;
+
+    const parallaxItems = $$('[data-parallax]');
+    const parallaxMedia = $$('[data-parallax-media]');
+    let ticking = false;
+
+    const update = () => {
+        // Parallax vertical genérico
+        parallaxItems.forEach((item) => {
+            const rect = item.getBoundingClientRect();
+            const center = rect.top + rect.height / 2 - window.innerHeight / 2;
+            item.style.transform = `translate3d(0, ${center * parseFloat(item.dataset.parallax)}px, 0)`;
+        });
+
+        // Mídias dos projetos deslizam dentro da máscara
+        parallaxMedia.forEach((media) => {
+            const progress = getProgress(media.parentElement);
+            media.style.transform = `translate3d(0, ${(progress - 0.5) * -12}%, 0)`;
+        });
+
+        ticking = false;
+    };
+
+    const requestUpdate = () => {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+        }
+    };
+
+    update();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+}
+
+
+/* ==========================================================================
+   SERVIÇOS — prévia que acompanha o mouse
+   ========================================================================== */
+function initServices() {
+    if (!hasFinePointer || prefersReducedMotion) return;
+
+    const preview = $('.service-preview');
+    const inner = $('.service-preview__inner', preview);
+    const label = $('.service-preview__label', preview);
+    // Gradientes da prévia (repetem em ciclo se houver mais serviços)
+    const backgrounds = [
+        'linear-gradient(135deg, #7B20D3, #D900A8)',
+        'linear-gradient(160deg, #3A0B55, #FF1DB8)',
+        'linear-gradient(135deg, #D900A8, #FF1DB8 60%, #7B20D3)',
+        'linear-gradient(200deg, #7B20D3, #3A0B55 60%, #D900A8)'
+    ];
+    const position = { x: 0, y: 0 };
+    let active = false;
+
+    $$('.service').forEach((service) => {
+        service.addEventListener('pointerenter', () => {
+            const id = Number(service.dataset.service);
+            inner.style.setProperty('--preview-bg', backgrounds[(id - 1) % backgrounds.length]);
+            label.textContent = String(id).padStart(2, '0');
+            preview.classList.add('is-visible');
+            active = true;
+        });
+        service.addEventListener('pointerleave', () => {
+            preview.classList.remove('is-visible');
+            active = false;
+        });
+    });
+
+    const render = () => {
+        if (active || preview.classList.contains('is-visible')) {
+            position.x = lerp(position.x, mouse.clientX + 140, 0.12);
+            position.y = lerp(position.y, mouse.clientY, 0.12);
+            preview.style.transform = `translate3d(${position.x}px, ${position.y}px, 0)`;
+        } else {
+            position.x = mouse.clientX + 140;
+            position.y = mouse.clientY;
+        }
+        requestAnimationFrame(render);
+    };
+    requestAnimationFrame(render);
+}
+
+
+/* ==========================================================================
+   MASCOTE — acompanha o mouse e o scroll
+   ========================================================================== */
+function initAvatar() {
+    const figure = $('.avatar__figure');
+    if (!figure || prefersReducedMotion) return;
+
+    const section = $('.avatar');
+    const tilt = { x: 0, y: 0 };
+    let visible = false;
+
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(section);
+
+    const render = () => {
+        if (visible) {
+            const scroll = (getProgress(section) - 0.5) * -60;
+            const targetX = hasFinePointer ? mouse.x : 0;
+            const targetY = hasFinePointer ? mouse.y : 0;
+            tilt.x = lerp(tilt.x, targetX, 0.06);
+            tilt.y = lerp(tilt.y, targetY, 0.06);
+            figure.style.transform =
+                `perspective(1000px) translate3d(${tilt.x * 14}px, ${scroll}px, 0) rotateY(${tilt.x * 10}deg) rotateX(${tilt.y * -6}deg)`;
+        }
+        requestAnimationFrame(render);
+    };
+    requestAnimationFrame(render);
+}
+
+
+/* ==========================================================================
+   PORTFÓLIO — filtro por serviço
+   ========================================================================== */
+function initProjectsFilter() {
+    const buttons = $$('[data-filter]');
+    const grid = $('.projects__grid');
+    const projects = $$('.project', grid);
+
+    buttons.forEach((button) => button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        grid.classList.toggle('is-filtered', filter !== 'all');
+        projects.forEach((project) => {
+            project.hidden = filter !== 'all' && project.dataset.category !== filter;
+        });
+    }));
+}
+
+
+/* ==========================================================================
+   PILARES (Por que Pulse?) — brilho que segue o mouse + inclinação 3D
+   ========================================================================== */
+function initPillars() {
+    if (!hasFinePointer || prefersReducedMotion) return;
+
+    $$('.pillar').forEach((pillar) => {
+        pillar.addEventListener('pointermove', (event) => {
+            const rect = pillar.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width;   // 0 → 1
+            const y = (event.clientY - rect.top) / rect.height;   // 0 → 1
+            pillar.style.setProperty('--mx', `${x * 100}%`);
+            pillar.style.setProperty('--my', `${y * 100}%`);
+            pillar.style.setProperty('--ry', `${(x - 0.5) * 10}deg`);
+            pillar.style.setProperty('--rx', `${(0.5 - y) * 10}deg`);
+        });
+
+        pillar.addEventListener('pointerleave', () => {
+            pillar.style.setProperty('--rx', '0deg');
+            pillar.style.setProperty('--ry', '0deg');
+        });
+    });
+}
+
+
+/* ==========================================================================
+   LINKS (Instagram e WhatsApp a partir do CONFIG)
+   ========================================================================== */
+function getWhatsAppUrl(message = t('wa.message')) {
+    const number = CONFIG.whatsapp.replace(/\D/g, '');
+    if (!number) return '';
+    return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+
+function updateLinks() {
+    $$('[data-instagram]').forEach((link) => { link.href = CONFIG.instagram; });
+
+    const whatsappUrl = getWhatsAppUrl();
+    if (!whatsappUrl) return; // Sem número: os links continuam levando ao formulário (#contato)
+
+    $$('[data-whatsapp-link]').forEach((link) => {
+        link.href = whatsappUrl;
+        link.target = '_blank';
+        link.rel = 'noopener';
+    });
+}
+
+function initLinks() {
+    updateLinks();
+    // A mensagem do WhatsApp muda conforme o idioma
+    document.addEventListener('pulse:language', updateLinks);
+}
+
+
+/* ==========================================================================
+   FORMULÁRIO — validação e envio
+   ========================================================================== */
+function initForm() {
+    const form = $('#contact-form');
+    if (!form) return;
+
+    const status = $('.form__status', form);
+    const submitButton = $('button[type="submit"]', form);
+    const submitText = $('.btn__text', submitButton);
+    const phoneInput = $('#whatsapp', form);
+
+    const rules = {
+        nome: (value) => (value.trim().length >= 2 ? '' : t('form.err.name')),
+        email: (value) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()) ? '' : t('form.err.email')),
+        whatsapp: (value) => {
+            const digits = value.replace(/\D/g, '');
+            return digits.length >= 10 && digits.length <= 13 ? '' : t('form.err.phone');
+        },
+        mensagem: (value) => (value.trim().length >= 10 ? '' : t('form.err.message'))
+    };
+
+    const validateField = (input) => {
+        const rule = rules[input.name];
+        if (!rule) return true;
+        const message = rule(input.value);
+        const field = input.closest('.field');
+        field.classList.toggle('is-invalid', Boolean(message));
+        $('.field__error', field).textContent = message;
+        input.setAttribute('aria-invalid', String(Boolean(message)));
+        return !message;
+    };
+
+    // Máscara simples de telefone: (11) 99999-9999
+    phoneInput.addEventListener('input', () => {
+        const digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+        let masked = digits;
+        if (digits.length > 2) masked = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+        if (digits.length > 7) masked = `(${digits.slice(0, 2)}) ${digits.slice(2, digits.length - 4)}-${digits.slice(-4)}`;
+        phoneInput.value = masked;
+    });
+
+    $$('.field__input', form).forEach((input) => {
+        input.addEventListener('blur', () => { if (input.value) validateField(input); });
+        input.addEventListener('input', () => {
+            if (input.closest('.field').classList.contains('is-invalid')) validateField(input);
+        });
+    });
+
+    const setStatus = (message, type = '') => {
+        status.textContent = message;
+        status.className = `form__status${type ? ` is-${type}` : ''}`;
+    };
+
+    // Troca de idioma: atualiza mensagens de erro já exibidas
+    document.addEventListener('pulse:language', () => {
+        $$('.field.is-invalid .field__input', form).forEach(validateField);
+        setStatus('');
+    });
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const inputs = $$('.field__input', form);
+        const results = inputs.map(validateField);
+        const firstInvalid = inputs[results.indexOf(false)];
+        if (firstInvalid) {
+            firstInvalid.focus();
+            setStatus(t('form.check'), 'error');
+            return;
+        }
+
+        const data = Object.fromEntries(new FormData(form));
+        submitButton.disabled = true;
+        submitText.textContent = t('form.sending');
+        setStatus('');
+
+        try {
+            await sendForm(data);
+            form.reset();
+            setStatus(t('form.success'), 'success');
+        } catch (error) {
+            console.error(error);
+            setStatus(t('form.error'), 'error');
+        } finally {
+            submitButton.disabled = false;
+            submitText.textContent = t('form.submit');
+        }
+    });
+}
+
+/**
+ * Envio do formulário. Ordem de prioridade:
+ * 1. CONFIG.form.endpoint → POST JSON para API/backend
+ * 2. CONFIG.whatsapp      → abre conversa no WhatsApp com os dados
+ * 3. CONFIG.email         → abre o cliente de e-mail (mailto)
+ * 4. Nenhum configurado   → modo demonstração (apenas registra no console)
+ */
+async function sendForm(data) {
+    const summary =
+        `${t('wa.message')}\n\n` +
+        `${t('sum.name')}: ${data.nome}\n${t('sum.company')}: ${data.empresa || '-'}\n` +
+        `${t('sum.email')}: ${data.email}\nWhatsApp: ${data.whatsapp}\n\n${t('sum.project')}: ${data.mensagem}`;
+
+    if (CONFIG.form.endpoint) {
+        const response = await fetch(CONFIG.form.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (!response.ok) throw new Error(`Falha no envio: ${response.status}`);
+        return;
+    }
+
+    if (CONFIG.whatsapp) {
+        window.open(getWhatsAppUrl(summary), '_blank', 'noopener');
+        return;
+    }
+
+    if (CONFIG.email) {
+        const subject = encodeURIComponent(`${t('mail.subject')} — ${data.nome}`);
+        window.location.href = `mailto:${CONFIG.email}?subject=${subject}&body=${encodeURIComponent(summary)}`;
+        return;
+    }
+
+    console.info('[Pulse] Formulário em modo demonstração. Configure CONFIG.form.endpoint, CONFIG.whatsapp ou CONFIG.email em js/script.js.', data);
+}
+
+
+/* ==========================================================================
+   EASTER EGG
+   - Hover no logo: o símbolo pulsa como batimento (CSS)
+   - 5 cliques rápidos no logo/PULSE do rodapé: o mascote dança
+   ========================================================================== */
+function initEasterEgg() {
+    const triggers = $$('[data-logo]');
+    const figure = $('.avatar__figure');
+    let clicks = 0;
+    let timer;
+
+    triggers.forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+            clicks += 1;
+            clearTimeout(timer);
+            timer = setTimeout(() => { clicks = 0; }, 1200);
+
+            if (clicks < 5) return;
+            clicks = 0;
+            event.preventDefault();
+
+            $('#mascote').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+            toast(t('egg.toast'));
+
+            setTimeout(() => {
+                figure.classList.remove('is-dancing');
+                void figure.offsetWidth; // reinicia a animação
+                figure.classList.add('is-dancing');
+            }, 700);
+        });
+    });
+
+    figure.addEventListener('animationend', () => figure.classList.remove('is-dancing'));
+}
+
+
+/* ==========================================================================
+   INIT
+   ========================================================================== */
+initI18n();      // primeiro: guarda os textos originais antes dos outros módulos
+initPreloader();
+initMenu();
+initMagnetic();
+initSmoothScroll();
+initHeroParticles();
+initHeroParallax();
+initScrollParallax();
+initServices();
+initAvatar();
+initProjectsFilter();
+initPillars();
+initLinks();
+initForm();
+initEasterEgg();
