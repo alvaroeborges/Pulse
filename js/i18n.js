@@ -28,6 +28,8 @@ const TRANSLATIONS = {
         'form.sending': 'Enviando…',
         'form.submit': 'Enviar projeto',
         'form.success': 'Projeto recebido! A Pulse vai entrar em contato em breve.',
+        'form.doneWa': 'Abrimos o WhatsApp com sua mensagem pronta. É só tocar em enviar!',
+        'form.doneMail': 'Abrimos seu e-mail com a mensagem pronta. É só enviar!',
         'form.error': 'Não foi possível enviar agora. Tente novamente ou fale pelo Instagram.',
         'wa.message': 'Olá, Pulse! Quero fazer minha marca pulsar.',
         'sum.name': 'Nome',
@@ -162,6 +164,9 @@ const TRANSLATIONS = {
         'form.company': 'Company',
         'form.email': 'Email *',
         'form.message': 'Tell us a bit about your project *',
+        'form.hint': 'Choose how to send it:',
+        'form.sendWa': 'Send via WhatsApp',
+        'form.sendMail': 'Send via email',
 
         'footer.services': 'Creative Marketing • Branding • Social Media • Paid Traffic',
 
@@ -176,6 +181,8 @@ const TRANSLATIONS = {
         'form.sending': 'Sending…',
         'form.submit': 'Send project',
         'form.success': 'Project received! Pulse will get in touch soon.',
+        'form.doneWa': 'We opened WhatsApp with your message ready. Just tap send!',
+        'form.doneMail': 'We opened your email with the message ready. Just hit send!',
         'form.error': 'We couldn’t send it right now. Please try again or reach us on Instagram.',
         'wa.message': 'Hi, Pulse! I want to make my brand pulse.',
         'sum.name': 'Name',
@@ -310,6 +317,9 @@ const TRANSLATIONS = {
         'form.company': 'Empresa',
         'form.email': 'Correo electrónico *',
         'form.message': 'Cuéntanos un poco sobre tu proyecto *',
+        'form.hint': 'Elige por dónde enviarlo:',
+        'form.sendWa': 'Enviar por WhatsApp',
+        'form.sendMail': 'Enviar por correo',
 
         'footer.services': 'Marketing Creativo • Branding • Redes Sociales • Tráfico Pago',
 
@@ -324,6 +334,8 @@ const TRANSLATIONS = {
         'form.sending': 'Enviando…',
         'form.submit': 'Enviar proyecto',
         'form.success': '¡Proyecto recibido! Pulse se pondrá en contacto pronto.',
+        'form.doneWa': 'Abrimos WhatsApp con tu mensaje listo. ¡Solo toca enviar!',
+        'form.doneMail': 'Abrimos tu correo con el mensaje listo. ¡Solo envíalo!',
         'form.error': 'No fue posible enviarlo ahora. Inténtalo de nuevo o escríbenos por Instagram.',
         'wa.message': '¡Hola, Pulse! Quiero que mi marca pulse.',
         'sum.name': 'Nombre',

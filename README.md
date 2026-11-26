@@ -46,10 +46,7 @@ const whatsappNumber = "5534991338144"; // (34) 99133-8144
 const CONFIG = {
     whatsapp: whatsappNumber,
     instagram: "https://www.instagram.com/pulse.criativemkt/",
-    email: "",
-    form: {
-        endpoint: ""
-    }
+    email: "pulse.criativemkt@gmail.com"
 };
 ```
 
@@ -58,17 +55,16 @@ const CONFIG = {
 | **WhatsApp** | `whatsappNumber` | Já configurado com (34) 99133-8144. O ícone do topo, o CTA "Vamos conversar" e o link do rodapé abrem o WhatsApp. Se ficar vazio, esses botões levam ao formulário de contato. |
 | Mensagem inicial do WhatsApp | `js/i18n.js`, chave `wa.message` (uma por idioma) | Texto que já vem preenchido na conversa. |
 | **Instagram** | `CONFIG.instagram` | Atualiza todos os links marcados com `data-instagram`. Para trocar o texto `@pulse.criativemkt`, edite o `index.html`. |
-| **E-mail** | `CONFIG.email` | Usado pelo formulário quando não houver endpoint nem WhatsApp. |
-| Envio do formulário | `CONFIG.form.endpoint` | URL de uma API que receba `POST` em JSON (Formspree, Getform, função serverless, backend próprio…). |
+| **E-mail** | `CONFIG.email` | Já configurado com pulse.criativemkt@gmail.com. Usado pelo botão "Enviar por e-mail" e por todos os links marcados com `data-email-link` (menu, contato, rodapé). Para trocar o texto exibido, edite o `index.html`. |
 
 ### Como o formulário envia
 
-A função `sendForm()` em `js/script.js` segue esta ordem:
+O formulário tem **dois botões** (`data-channel` no `index.html`). Depois da validação, a função `sendForm()` em `js/script.js`:
 
-1. `CONFIG.form.endpoint` preenchido: envia `POST` JSON com `nome, empresa, email, whatsapp, mensagem`.
-2. Senão, com `whatsapp` preenchido: abre o WhatsApp com os dados do formulário. **É o comportamento atual.**
-3. Senão, com `email` preenchido: abre o programa de e-mail (`mailto:`).
-4. Sem nenhum dos três (não se aplica agora, pois o WhatsApp já está preenchido): **modo demonstração**. Os dados só aparecem no console (F12) e **ninguém recebe a mensagem**. Configure ao menos uma das opções antes de publicar.
+- **Enviar pelo WhatsApp** (`data-channel="whatsapp"`): abre o WhatsApp com os dados do formulário já escritos na mensagem.
+- **Enviar por e-mail** (`data-channel="email"`): abre o programa de e-mail (`mailto:`) para `CONFIG.email`, com assunto e corpo preenchidos.
+
+Os dados continuam no formulário depois do clique, caso a pessoa volte sem enviar.
 
 A validação (nome, e-mail, WhatsApp com DDD e mensagem com no mínimo 10 caracteres) fica em `initForm()`, no objeto `rules`.
 

@@ -20,13 +20,8 @@ const CONFIG = {
     whatsapp: whatsappNumber,
     // A mensagem inicial do WhatsApp fica em js/i18n.js (chave "wa.message"), uma por idioma.
     instagram: "https://www.instagram.com/pulse.criativemkt/",
-    email: "",
-
-    // Envio do formulário (prioridade: endpoint → WhatsApp → e-mail → demonstração)
-    // endpoint: URL de uma API/backend que receba POST em JSON (ex.: Formspree, função serverless).
-    form: {
-        endpoint: ""
-    }
+    // E-mail que recebe os contatos (botão "Enviar por e-mail" e links mailto)
+    email: "pulse.criativemkt@gmail.com"
 };
 
 
@@ -272,6 +267,37 @@ function initMenu() {
     }, { rootMargin: '-45% 0px -50% 0px' });
 
     sections.forEach((section) => observer.observe(section));
+
+    // Desktop: "pílula" que desliza até o item em hover/ativo
+    const list = $('.nav__list');
+    const indicator = document.createElement('span');
+    indicator.className = 'nav__indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    list.prepend(indicator);
+
+    const moveIndicator = (link) => {
+        if (!link) {
+            indicator.style.opacity = '0';
+            return;
+        }
+        indicator.style.width = `${link.offsetWidth}px`;
+        indicator.style.transform = `translateX(${link.offsetLeft}px)`;
+        indicator.style.opacity = '1';
+    };
+    const toActive = () => {
+        if (list.matches(':hover')) return; // não "rouba" o hover durante a rolagem
+        moveIndicator($('.nav__link.is-active'));
+    };
+
+    links.forEach((link) => {
+        link.addEventListener('mouseenter', () => moveIndicator(link));
+        link.addEventListener('focus', () => moveIndicator(link));
+    });
+    list.addEventListener('mouseleave', () => moveIndicator($('.nav__link.is-active')));
+    new MutationObserver(toActive).observe(list, { subtree: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', toActive);
+    document.addEventListener('pulse:language', () => requestAnimationFrame(toActive));
+    document.fonts?.ready.then(toActive);
 }
 
 
@@ -595,6 +621,11 @@ function getWhatsAppUrl(message = t('wa.message')) {
 function updateLinks() {
     $$('[data-instagram]').forEach((link) => { link.href = CONFIG.instagram; });
 
+    if (CONFIG.email) {
+        const subject = encodeURIComponent(t('mail.subject'));
+        $$('[data-email-link]').forEach((link) => { link.href = `mailto:${CONFIG.email}?subject=${subject}`; });
+    }
+
     const whatsappUrl = getWhatsAppUrl();
     if (!whatsappUrl) return; // Sem número: os links continuam levando ao formulário (#contato)
 
@@ -620,8 +651,6 @@ function initForm() {
     if (!form) return;
 
     const status = $('.form__status', form);
-    const submitButton = $('button[type="submit"]', form);
-    const submitText = $('.btn__text', submitButton);
     const phoneInput = $('#whatsapp', form);
 
     const rules = {
@@ -672,8 +701,10 @@ function initForm() {
         setStatus('');
     });
 
-    form.addEventListener('submit', async (event) => {
+    // Dois botões de envio: data-channel="whatsapp" ou data-channel="email"
+    form.addEventListener('submit', (event) => {
         event.preventDefault();
+        const channel = event.submitter?.dataset.channel || 'whatsapp';
 
         const inputs = $$('.field__input', form);
         const results = inputs.map(validateField);
@@ -685,59 +716,37 @@ function initForm() {
         }
 
         const data = Object.fromEntries(new FormData(form));
-        submitButton.disabled = true;
-        submitText.textContent = t('form.sending');
-        setStatus('');
-
-        try {
-            await sendForm(data);
-            form.reset();
-            setStatus(t('form.success'), 'success');
-        } catch (error) {
-            console.error(error);
-            setStatus(t('form.error'), 'error');
-        } finally {
-            submitButton.disabled = false;
-            submitText.textContent = t('form.submit');
-        }
+        // Sem await antes daqui: o navegador só permite abrir a nova aba durante o clique
+        const sent = sendForm(data, channel);
+        setStatus(t(sent ? (channel === 'email' ? 'form.doneMail' : 'form.doneWa') : 'form.error'), sent ? 'success' : 'error');
     });
 }
 
 /**
- * Envio do formulário. Ordem de prioridade:
- * 1. CONFIG.form.endpoint → POST JSON para API/backend
- * 2. CONFIG.whatsapp      → abre conversa no WhatsApp com os dados
- * 3. CONFIG.email         → abre o cliente de e-mail (mailto)
- * 4. Nenhum configurado   → modo demonstração (apenas registra no console)
+ * Envio do formulário pelo canal escolhido:
+ * - whatsapp → abre a conversa no WhatsApp com a mensagem pronta
+ * - email    → abre o programa de e-mail (mailto) com assunto e corpo preenchidos
+ * Os dados do formulário são mantidos, caso a pessoa volte sem enviar.
  */
-async function sendForm(data) {
+function sendForm(data, channel) {
     const summary =
         `${t('wa.message')}\n\n` +
         `${t('sum.name')}: ${data.nome}\n${t('sum.company')}: ${data.empresa || '-'}\n` +
         `${t('sum.email')}: ${data.email}\nWhatsApp: ${data.whatsapp}\n\n${t('sum.project')}: ${data.mensagem}`;
 
-    if (CONFIG.form.endpoint) {
-        const response = await fetch(CONFIG.form.endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(data)
-        });
-        if (!response.ok) throw new Error(`Falha no envio: ${response.status}`);
-        return;
-    }
-
-    if (CONFIG.whatsapp) {
-        window.open(getWhatsAppUrl(summary), '_blank', 'noopener');
-        return;
-    }
-
-    if (CONFIG.email) {
+    if (channel === 'email' && CONFIG.email) {
         const subject = encodeURIComponent(`${t('mail.subject')} — ${data.nome}`);
         window.location.href = `mailto:${CONFIG.email}?subject=${subject}&body=${encodeURIComponent(summary)}`;
-        return;
+        return true;
     }
 
-    console.info('[Pulse] Formulário em modo demonstração. Configure CONFIG.form.endpoint, CONFIG.whatsapp ou CONFIG.email em js/script.js.', data);
+    const whatsappUrl = getWhatsAppUrl(summary);
+    if (channel === 'whatsapp' && whatsappUrl) {
+        window.open(whatsappUrl, '_blank', 'noopener');
+        return true;
+    }
+
+    return false;
 }
 
 
