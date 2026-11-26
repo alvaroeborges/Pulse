@@ -75,7 +75,7 @@ ol {
 
     /* Derivadas */
     --text-muted: rgba(255, 255, 255, 0.64);
-    --text-soft: rgba(255, 255, 255, 0.4);
+    --text-soft: rgba(255, 255, 255, 0.56); /* ≥ 4.5:1 sobre o fundo (WCAG AA) */
     --line: rgba(255, 255, 255, 0.1);
     --line-strong: rgba(255, 255, 255, 0.22);
     --gradient: linear-gradient(135deg, var(--purple) 0%, var(--magenta) 50%, var(--pink) 100%);
@@ -2245,6 +2245,17 @@ body:not(.is-loading) .preloader {
 
 .form__status.is-error {
     color: #ff7ad6;
+}
+
+.form__privacy {
+    max-width: 52ch;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-soft);
+}
+
+.form__status:empty {
+    display: none;
 }
 
 

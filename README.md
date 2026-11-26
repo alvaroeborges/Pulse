@@ -80,16 +80,28 @@ As imagens ficam em `assets/img/`. Para trocar, mantenha o mesmo nome ou atualiz
 | `pulse-avatar` | Seção do mascote | `<figure class="avatar__figure">` |
 | `pulse-symbol` | Logo, preloader, seção Sobre, placeholders | procure por `pulse-symbol` |
 
-Cada imagem usa `<picture>` com WebP e PNG de reserva:
+| `og-image.jpg` | Prévia ao compartilhar o link (WhatsApp, Instagram, LinkedIn) | `<meta property="og:image">` |
+
+Cada imagem tem **3 tamanhos** em WebP (normal, `@2x` e `@3x`) e um PNG de reserva. O navegador escolhe sozinho o tamanho certo para a tela, usando a largura real de cada arquivo (`767w`, `1534w`…) e o `sizes` (o tamanho em que a imagem aparece no layout):
 
 ```html
 <picture>
-    <source srcset="assets/img/pulse-girl.webp" type="image/webp">
+    <source srcset="assets/img/pulse-girl.webp 767w, assets/img/pulse-girl@2x.webp 1534w, assets/img/pulse-girl@3x.webp 2301w"
+            sizes="(max-width: 1023px) min(78vw, 460px), (min-width: 1440px) 700px, 640px" type="image/webp">
     <img src="assets/img/pulse-girl.png" alt="..." width="767" height="868">
 </picture>
 ```
 
-Ao trocar uma imagem, atualize `width` e `height` com as medidas novas (isso evita que a página "pule" enquanto carrega). Para converter para WebP você pode usar o [Squoosh](https://squoosh.app).
+Ao trocar uma imagem:
+- gere as 3 versões (largura original, ×2 e ×3) e atualize os números `w` no `srcset`;
+- atualize `width` e `height` com as medidas novas (isso evita que a página "pule" enquanto carrega);
+- imagens abaixo da primeira tela levam `loading="lazy"` (só carregam quando a pessoa chega perto). A do Hero **não** deve ter `loading="lazy"`.
+
+Para converter para WebP você pode usar o [Squoosh](https://squoosh.app).
+
+### Imagem de compartilhamento (`og-image.jpg`)
+
+Tem 1200×630 px, o formato que WhatsApp, Instagram, LinkedIn e Facebook usam na prévia do link. **Ao publicar o site, troque `https://www.pulsecriativemkt.com.br` pelo domínio final** em `canonical`, `og:url`, `og:image` e `twitter:image`, no `<head>` do `index.html`. As redes sociais só leem a imagem de prévia com o endereço completo. Para testar a prévia depois de publicar, use o [Sharing Debugger do Facebook](https://developers.facebook.com/tools/debug/).
 
 ---
 
@@ -136,7 +148,7 @@ Detalhes que vale saber:
 - **Manifesto:** cada linha é um letreiro que desliza sem parar (e pausa ao passar o mouse). A frase aparece em dois `<span>` iguais para o loop não ter emenda: ao editar, mude os dois. A velocidade fica em `.manifesto__track` no CSS (`animation: marquee 38s`). O `<h2 class="visually-hidden">` é a versão lida por leitores de tela e buscadores.
 - **Gradiente em qualquer palavra:** envolva a palavra em `<em class="text-gradient">palavra</em>`.
 
-SEO (título, descrição, Open Graph, canonical) fica no `<head>` do `index.html`. **Troque o `canonical` pelo domínio real** quando o site for publicado.
+SEO (título, descrição, Open Graph, canonical) fica no `<head>` do `index.html`. **Troque o domínio** do `canonical` e das tags de prévia (veja a seção 3) quando o site for publicado.
 
 ---
 

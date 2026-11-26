@@ -9,17 +9,25 @@
     <meta name="description" content="A Pulse Criative MKT transforma criatividade, estratégia e presença digital em marcas que pulsam. Marketing criativo, branding, social media e tráfego pago.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#05030A">
-    <!-- Ajuste para o domínio final quando o site for publicado -->
+    <!-- ATENÇÃO: ao publicar, troque "https://www.pulsecriativemkt.com.br" pelo domínio final
+         em TODAS as URLs abaixo (canonical, og:url, og:image, twitter:image). Redes sociais
+         só leem a imagem de prévia com endereço completo (https://...). -->
     <link rel="canonical" href="https://www.pulsecriativemkt.com.br/">
 
-    <!-- Open Graph -->
+    <!-- Open Graph (prévia ao compartilhar no WhatsApp, Instagram, LinkedIn, Facebook) -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Pulse Criative MKT">
+    <meta property="og:url" content="https://www.pulsecriativemkt.com.br/">
     <meta property="og:title" content="Pulse Criative MKT | Criatividade que faz sua marca pulsar">
     <meta property="og:description" content="Marketing criativo, branding, social media e tráfego pago para marcas que querem ser vistas, lembradas e escolhidas.">
-    <meta property="og:image" content="assets/img/pulse-logo.png">
+    <meta property="og:image" content="https://www.pulsecriativemkt.com.br/assets/img/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Pulse Girl ao lado do slogan: Criatividade que faz sua marca pulsar.">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.pulsecriativemkt.com.br/assets/img/og-image.jpg">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/icons/favicon.png">
@@ -31,7 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <!-- Imagem principal do Hero carregada com prioridade -->
-    <link rel="preload" as="image" href="assets/img/pulse-girl.webp" imagesrcset="assets/img/pulse-girl.webp 1x, assets/img/pulse-girl@2x.webp 2x, assets/img/pulse-girl@3x.webp 3x" type="image/webp">
+    <link rel="preload" as="image" href="assets/img/pulse-girl.webp" imagesrcset="assets/img/pulse-girl.webp 767w, assets/img/pulse-girl@2x.webp 1534w, assets/img/pulse-girl@3x.webp 2301w" imagesizes="(max-width: 1023px) min(78vw, 460px), (min-width: 1440px) 700px, 640px" type="image/webp">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -44,7 +52,7 @@
         <div class="preloader__symbol">
             <span class="pulse-ring"></span>
             <span class="pulse-ring pulse-ring--delay"></span>
-            <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287">
+            <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="84px" alt="" width="294" height="287">
         </div>
         <span class="preloader__text">PULSE</span>
     </div>
@@ -64,7 +72,7 @@
     <header class="header">
         <a href="#inicio" class="logo" aria-label="Pulse Criative MKT — voltar ao início" data-i18n-attr="aria-label:logo.aria" data-logo>
             <span class="logo__symbol">
-                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287">
+                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="40px" alt="" width="294" height="287">
             </span>
             <span class="logo__word">PULSE</span>
         </a>
@@ -176,7 +184,7 @@
 
                     <figure class="hero__character" data-depth="0.12">
                         <picture>
-                            <source srcset="assets/img/pulse-girl.webp 1x, assets/img/pulse-girl@2x.webp 2x, assets/img/pulse-girl@3x.webp 3x" type="image/webp">
+                            <source srcset="assets/img/pulse-girl.webp 767w, assets/img/pulse-girl@2x.webp 1534w, assets/img/pulse-girl@3x.webp 2301w" sizes="(max-width: 1023px) min(78vw, 460px), (min-width: 1440px) 700px, 640px" type="image/webp">
                             <img src="assets/img/pulse-girl.png" alt="Pulse Girl: personagem da Pulse com camiseta preta da marca, segurando o símbolo da Pulse em neon roxo e magenta" width="767" height="868" data-i18n-attr="alt:hero.alt" fetchpriority="high" decoding="async">
                         </picture>
                     </figure>
@@ -222,7 +230,7 @@
                 <div class="about__symbol" aria-hidden="true" data-parallax="-0.08">
                     <span class="pulse-ring"></span>
                     <span class="pulse-ring pulse-ring--delay"></span>
-                    <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287" decoding="async">
+                    <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(140px, 22vw, 320px)" alt="" width="294" height="287" loading="lazy" decoding="async">
                 </div>
 
                 <div class="about__lead">
@@ -311,7 +319,7 @@
             <!-- Elemento que segue o mouse ao passar pelos serviços (desktop) -->
             <div class="service-preview" aria-hidden="true">
                 <div class="service-preview__inner">
-                    <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287" decoding="async">
+                    <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="260px" alt="" width="294" height="287" loading="lazy" decoding="async">
                     <span class="service-preview__label">01</span>
                 </div>
             </div>
@@ -324,8 +332,8 @@
                     <span class="avatar__halo" aria-hidden="true"></span>
                     <figure class="avatar__figure">
                         <picture>
-                            <source srcset="assets/img/pulse-avatar.webp 1x, assets/img/pulse-avatar@2x.webp 2x, assets/img/pulse-avatar@3x.webp 3x" type="image/webp">
-                            <img src="assets/img/pulse-avatar.png" alt="Pulse Avatar: mascote 3D da Pulse com headset, cabeça com o símbolo da marca e tênis, fazendo gesto de apontar" width="791" height="841" decoding="async" data-i18n-attr="alt:avatar.alt">
+                            <source srcset="assets/img/pulse-avatar.webp 791w, assets/img/pulse-avatar@2x.webp 1582w, assets/img/pulse-avatar@3x.webp 2373w" sizes="(max-width: 1023px) min(90vw, 480px), 560px" type="image/webp">
+                            <img src="assets/img/pulse-avatar.png" alt="Pulse Avatar: mascote 3D da Pulse com headset, cabeça com o símbolo da marca e tênis, fazendo gesto de apontar" width="791" height="841" loading="lazy" decoding="async" data-i18n-attr="alt:avatar.alt">
                         </picture>
                     </figure>
                 </div>
@@ -380,7 +388,7 @@
                         <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="projects.eyebrow">Portfólio</span></p>
                         <h2 class="section-title" id="projects-title" data-i18n="projects.title">Projetos que <em class="text-gradient">pulsam</em></h2>
                     </div>
-                    <p class="section-sub" data-i18n="projects.sub">Um espaço para cada serviço da Pulse. Os itens abaixo são marcadores de posição e serão substituídos pelos projetos reais.</p>
+                    <p class="section-sub" data-i18n="projects.sub">Novos cases em produção. Em breve, o trabalho que faz marcas pulsarem estará aqui.</p>
                 </header>
 
                 <!--
@@ -410,9 +418,9 @@
 
                 <div class="projects__grid">
                     <article class="project project--large project--placeholder" data-category="logo">
-                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                        <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--a" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -424,9 +432,9 @@
                     </article>
 
                     <article class="project project--tall project--placeholder" data-category="identidade">
-                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                        <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--b" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -438,9 +446,9 @@
                     </article>
 
                     <article class="project project--placeholder" data-category="trafego">
-                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                        <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--c" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -452,9 +460,9 @@
                     </article>
 
                     <article class="project project--wide project--placeholder" data-category="social">
-                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                        <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--d" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -466,9 +474,9 @@
                     </article>
 
                     <article class="project project--large project--placeholder" data-category="filmmaker">
-                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                        <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--b" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -480,9 +488,9 @@
                     </article>
 
                     <article class="project project--tall project--placeholder" data-category="drone">
-                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                        <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--a" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -494,9 +502,9 @@
                     </article>
 
                     <article class="project project--placeholder" data-category="digital">
-                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                        <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--d" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -508,9 +516,9 @@
                     </article>
 
                     <article class="project project--wide project--placeholder" data-category="branding">
-                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                        <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--c" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -522,9 +530,9 @@
                     </article>
 
                     <article class="project project--full project--placeholder" data-category="sites">
-                        <div class="project__media" data-badge="ESPAÇO RESERVADO" data-i18n-attr="data-badge:project.badge">
+                        <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--a" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 1x, assets/img/pulse-symbol@2x.webp 2x, assets/img/pulse-symbol@3x.webp 3x" alt="" width="294" height="287" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -662,7 +670,7 @@
                     <ul class="contact__channels">
                         <li>
                             <a class="contact__channel" href="mailto:pulse.criativemkt@gmail.com" data-email-link>
-                                <span class="contact__channel-label">E-mail</span>
+                                <span class="contact__channel-label" data-i18n="contact.emailLabel">E-mail</span>
                                 <span class="contact__channel-value">pulse.criativemkt@gmail.com</span>
                             </a>
                         </li>
@@ -721,6 +729,7 @@
                             </button>
                         </div>
                         <p class="form__status" role="status" aria-live="polite"></p>
+                        <p class="form__privacy" data-i18n="form.privacy">Seus dados são usados apenas para responder ao seu contato. Não compartilhamos com ninguém.</p>
                     </div>
                 </form>
             </div>

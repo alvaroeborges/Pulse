@@ -56,6 +56,19 @@ window.addEventListener('pointermove', (event) => {
     mouse.y = (event.clientY / window.innerHeight) * 2 - 1;
 }, { passive: true });
 
+/**
+ * Loop de animação que só roda enquanto é necessário.
+ * `step()` desenha um quadro e retorna true para continuar ou false para pausar.
+ */
+function createLoop(step) {
+    let frame = null;
+    const tick = () => { frame = step() ? requestAnimationFrame(tick) : null; };
+    return {
+        start() { if (frame === null) frame = requestAnimationFrame(tick); },
+        stop() { cancelAnimationFrame(frame); frame = null; }
+    };
+}
+
 const toast = (() => {
     const element = $('.toast');
     let timer;
@@ -183,10 +196,13 @@ function initI18n() {
    PRELOADER
    ========================================================================== */
 function initPreloader() {
-    const minTime = prefersReducedMotion ? 0 : 900;
+    const minTime = prefersReducedMotion ? 0 : 600;
     const startedAt = performance.now();
+    let done = false;
 
     const finish = () => {
+        if (done) return;
+        done = true;
         const wait = Math.max(0, minTime - (performance.now() - startedAt));
         setTimeout(() => {
             document.body.classList.remove('is-loading');
@@ -195,11 +211,15 @@ function initPreloader() {
         }, wait);
     };
 
-    if (document.readyState === 'complete') finish();
-    else window.addEventListener('load', finish, { once: true });
+    // Libera a página assim que o essencial do topo está pronto (imagem do Hero + fontes),
+    // sem esperar todas as imagens do site carregarem.
+    const heroImage = $('.hero__character img');
+    const heroReady = heroImage?.decode ? heroImage.decode().catch(() => {}) : Promise.resolve();
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    Promise.all([heroReady, fontsReady]).then(finish);
 
     // Segurança: nunca prender o usuário no preloader
-    setTimeout(finish, 3000);
+    setTimeout(finish, 2500);
 }
 
 
@@ -215,6 +235,8 @@ function initMenu() {
     const setOpen = (open) => {
         nav.classList.toggle('is-open', open);
         document.body.classList.toggle('menu-open', open);
+        // Com o menu aberto, o Tab não "escapa" para o conteúdo que está por trás
+        $$('main, footer, .skip-link').forEach((element) => { element.inert = open; });
         toggle.setAttribute('aria-expanded', String(open));
         toggle.setAttribute('aria-label', t(open ? 'menu.close' : 'menu.open'));
         if (open) links[0].focus({ preventScroll: true });
@@ -362,11 +384,27 @@ function initHeroParticles() {
 
     const ctx = canvas.getContext('2d');
     const colors = ['255, 29, 184', '123, 32, 211', '217, 0, 168', '255, 255, 255'];
+
+    // Cada cor vira um "sprite" com brilho desenhado UMA vez; a cada quadro só copiamos
+    // a imagem (bem mais leve que usar shadowBlur em todas as partículas).
+    const SPRITE = 64;
+    const sprites = Object.fromEntries(colors.map((color) => {
+        const sprite = document.createElement('canvas');
+        sprite.width = sprite.height = SPRITE;
+        const sctx = sprite.getContext('2d');
+        const half = SPRITE / 2;
+        const glow = sctx.createRadialGradient(half, half, 0, half, half, half);
+        glow.addColorStop(0, `rgba(${color}, 1)`);
+        glow.addColorStop(0.16, `rgba(${color}, 1)`);
+        glow.addColorStop(0.3, `rgba(${color}, 0.45)`);
+        glow.addColorStop(1, `rgba(${color}, 0)`);
+        sctx.fillStyle = glow;
+        sctx.fillRect(0, 0, SPRITE, SPRITE);
+        return [color, sprite];
+    }));
     let particles = [];
     let width = 0;
     let height = 0;
-    let running = false;
-    let frameId = null;
 
     const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -398,25 +436,22 @@ function initHeroParticles() {
             if (p.x < -10) p.x = width + 10;
             if (p.x > width + 10) p.x = -10;
 
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
-            ctx.shadowBlur = p.r * 6;
-            ctx.shadowColor = `rgba(${p.color}, 0.8)`;
-            ctx.fill();
+            const size = p.r * 6.25; // núcleo ≈ p.r, halo ≈ 3× o raio
+            ctx.globalAlpha = p.alpha;
+            ctx.drawImage(sprites[p.color], p.x - size / 2, p.y - size / 2, size, size);
         });
+        ctx.globalAlpha = 1;
 
-        frameId = requestAnimationFrame(draw);
+        return true;
     };
 
-    const start = () => { if (!running) { running = true; draw(); } };
-    const stop = () => { running = false; cancelAnimationFrame(frameId); };
+    const loop = createLoop(draw);
 
     resize();
     window.addEventListener('resize', resize);
 
     // Só anima enquanto o Hero está visível
-    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()))
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? loop.start() : loop.stop()))
         .observe(canvas);
 }
 
@@ -428,20 +463,23 @@ function initHeroParallax() {
     const current = { x: 0, y: 0 };
     let visible = true;
 
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(hero);
+    // Anima só com o Hero na tela e pausa quando as camadas alcançam o mouse
+    const loop = createLoop(() => {
+        current.x = lerp(current.x, mouse.x, 0.06);
+        current.y = lerp(current.y, mouse.y, 0.06);
+        layers.forEach((layer) => {
+            const depth = parseFloat(layer.dataset.depth);
+            layer.style.transform = `translate3d(${current.x * depth * -40}px, ${current.y * depth * -30}px, 0)`;
+        });
+        return Math.abs(mouse.x - current.x) + Math.abs(mouse.y - current.y) > 0.001;
+    });
 
-    const render = () => {
-        if (visible) {
-            current.x = lerp(current.x, mouse.x, 0.06);
-            current.y = lerp(current.y, mouse.y, 0.06);
-            layers.forEach((layer) => {
-                const depth = parseFloat(layer.dataset.depth);
-                layer.style.transform = `translate3d(${current.x * depth * -40}px, ${current.y * depth * -30}px, 0)`;
-            });
-        }
-        requestAnimationFrame(render);
-    };
-    requestAnimationFrame(render);
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) loop.start(); else loop.stop();
+    }).observe(hero);
+
+    window.addEventListener('pointermove', () => { if (visible) loop.start(); }, { passive: true });
 }
 
 
@@ -506,32 +544,33 @@ function initServices() {
     const position = { x: 0, y: 0 };
     let active = false;
 
+    // Segue o mouse só enquanto a prévia está ativa
+    const loop = createLoop(() => {
+        position.x = lerp(position.x, mouse.clientX + 140, 0.12);
+        position.y = lerp(position.y, mouse.clientY, 0.12);
+        preview.style.transform = `translate3d(${position.x}px, ${position.y}px, 0)`;
+        return active;
+    });
+
     $$('.service').forEach((service) => {
         service.addEventListener('pointerenter', () => {
             const id = Number(service.dataset.service);
             inner.style.setProperty('--preview-bg', backgrounds[(id - 1) % backgrounds.length]);
             label.textContent = String(id).padStart(2, '0');
+            if (!preview.classList.contains('is-visible')) {
+                // Surge já na posição do mouse (sem "voar" de onde estava)
+                position.x = mouse.clientX + 140;
+                position.y = mouse.clientY;
+            }
             preview.classList.add('is-visible');
             active = true;
+            loop.start();
         });
         service.addEventListener('pointerleave', () => {
             preview.classList.remove('is-visible');
             active = false;
         });
     });
-
-    const render = () => {
-        if (active || preview.classList.contains('is-visible')) {
-            position.x = lerp(position.x, mouse.clientX + 140, 0.12);
-            position.y = lerp(position.y, mouse.clientY, 0.12);
-            preview.style.transform = `translate3d(${position.x}px, ${position.y}px, 0)`;
-        } else {
-            position.x = mouse.clientX + 140;
-            position.y = mouse.clientY;
-        }
-        requestAnimationFrame(render);
-    };
-    requestAnimationFrame(render);
 }
 
 
@@ -546,21 +585,27 @@ function initAvatar() {
     const tilt = { x: 0, y: 0 };
     let visible = false;
 
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(section);
+    // Anima só com a seção na tela; pausa quando a inclinação alcança o mouse
+    // e volta a rodar ao mover o mouse ou rolar a página
+    const loop = createLoop(() => {
+        const scroll = (getProgress(section) - 0.5) * -60;
+        const targetX = hasFinePointer ? mouse.x : 0;
+        const targetY = hasFinePointer ? mouse.y : 0;
+        tilt.x = lerp(tilt.x, targetX, 0.06);
+        tilt.y = lerp(tilt.y, targetY, 0.06);
+        figure.style.transform =
+            `perspective(1000px) translate3d(${tilt.x * 14}px, ${scroll}px, 0) rotateY(${tilt.x * 10}deg) rotateX(${tilt.y * -6}deg)`;
+        return Math.abs(targetX - tilt.x) + Math.abs(targetY - tilt.y) > 0.001;
+    });
 
-    const render = () => {
-        if (visible) {
-            const scroll = (getProgress(section) - 0.5) * -60;
-            const targetX = hasFinePointer ? mouse.x : 0;
-            const targetY = hasFinePointer ? mouse.y : 0;
-            tilt.x = lerp(tilt.x, targetX, 0.06);
-            tilt.y = lerp(tilt.y, targetY, 0.06);
-            figure.style.transform =
-                `perspective(1000px) translate3d(${tilt.x * 14}px, ${scroll}px, 0) rotateY(${tilt.x * 10}deg) rotateX(${tilt.y * -6}deg)`;
-        }
-        requestAnimationFrame(render);
-    };
-    requestAnimationFrame(render);
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) loop.start(); else loop.stop();
+    }).observe(section);
+
+    const wake = () => { if (visible) loop.start(); };
+    window.addEventListener('scroll', wake, { passive: true });
+    if (hasFinePointer) window.addEventListener('pointermove', wake, { passive: true });
 }
 
 
@@ -674,8 +719,19 @@ function initForm() {
         return !message;
     };
 
-    // Máscara simples de telefone: (11) 99999-9999
+    // Máscara de telefone:
+    // - Brasil (padrão): (11) 99999-9999 → até 11 dígitos
+    // - Começando com "+": número internacional livre (+55 34 99999-9999, +1 …) → até 13 dígitos
+    // A validação (rules.whatsapp) aceita de 10 a 13 dígitos, cobrindo os dois casos.
     phoneInput.addEventListener('input', () => {
+        if (phoneInput.value.trim().startsWith('+')) {
+            let count = 0;
+            const international = [...phoneInput.value.trim().slice(1).replace(/[^\d\s()-]/g, '')]
+                .filter((char) => !/\d/.test(char) || ++count <= 13)
+                .join('');
+            phoneInput.value = `+${international}`;
+            return;
+        }
         const digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
         let masked = digits;
         if (digits.length > 2) masked = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
