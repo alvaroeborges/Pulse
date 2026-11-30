@@ -37,7 +37,7 @@
     <link rel="manifest" href="site.webmanifest">
 
     <!-- Fontes (hospedadas no próprio site; as @font-face ficam em css/style.css) -->
-    <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/unbounded-700-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Dados estruturados (SEO local): ajudam o Google a mostrar a empresa nas buscas.
@@ -235,14 +235,6 @@
             </a>
         </section>
 
-        <!-- ===== MARQUEE ===== -->
-        <div class="marquee" aria-hidden="true">
-            <div class="marquee__track" data-i18n="marquee">
-                <span>Marketing Criativo</span><i>✦</i><span>Branding</span><i>✦</i><span>Social Media</span><i>✦</i><span>Tráfego Pago</span><i>✦</i>
-                <span>Marketing Criativo</span><i>✦</i><span>Branding</span><i>✦</i><span>Social Media</span><i>✦</i><span>Tráfego Pago</span><i>✦</i>
-            </div>
-        </div>
-
         <!-- ===== IMPACTO ===== -->
         <section class="impact" id="impacto" aria-label="Manifesto de impacto" data-i18n-attr="aria-label:impact.aria">
             <div class="container">
@@ -268,17 +260,12 @@
                 </div>
 
                 <div class="about__lead">
-                    <p class="about__big" data-i18n="about.lead">A Pulse nasceu para transformar <em class="text-gradient">ideias em presença.</em></p>
+                    <p class="about__big" data-i18n="about.lead">A Pulse nasceu para transformar <em>ideias em presença.</em></p>
                 </div>
 
                 <div class="about__body">
                     <p data-i18n="about.body">Criamos estratégias, identidades e experiências digitais que fazem marcas deixarem de apenas existir e começarem a <strong>ocupar espaço.</strong></p>
                     <p class="about__note" data-i18n="about.note">Criatividade, estratégia e comunicação trabalhando no mesmo ritmo.</p>
-                    <ul class="about__tags" aria-label="Pilares" data-i18n-attr="aria-label:about.tagsAria">
-                        <li data-i18n="word.creativity">Criatividade</li>
-                        <li data-i18n="word.strategy">Estratégia</li>
-                        <li data-i18n="word.communication">Comunicação</li>
-                    </ul>
                 </div>
             </div>
         </section>
@@ -373,14 +360,7 @@
                 </div>
 
                 <div class="avatar__content">
-                    <ul class="avatar__formula" aria-label="Criatividade mais tecnologia mais estratégia" data-i18n-attr="aria-label:avatar.formulaAria">
-                        <li data-i18n="word.creativity">Criatividade</li>
-                        <li aria-hidden="true">+</li>
-                        <li data-i18n="word.technology">Tecnologia</li>
-                        <li aria-hidden="true">+</li>
-                        <li data-i18n="word.strategy">Estratégia</li>
-                    </ul>
-                    <h2 class="avatar__title" id="avatar-title" data-i18n="avatar.title">Sua marca não precisa falar mais alto. <em class="text-gradient">Precisa falar melhor.</em></h2>
+                    <h2 class="avatar__title" id="avatar-title" data-i18n="avatar.title">Sua marca não precisa falar mais alto. <em>Precisa falar melhor.</em></h2>
                     <a href="#contato" class="btn btn--ghost" data-magnetic>
                         <span data-i18n="btn.talk">Vamos conversar</span>
                         <span class="btn__arrow" aria-hidden="true">→</span>
@@ -394,7 +374,7 @@
             <div class="container">
                 <header class="section-head">
                     <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="process.eyebrow">Como trabalhamos</span></p>
-                    <h2 class="section-title" id="process-title" data-i18n="process.title">Nosso <em class="text-gradient">processo</em></h2>
+                    <h2 class="section-title" id="process-title" data-i18n="process.title">Nosso <em>processo</em></h2>
                 </header>
 
                 <div class="process__track">
@@ -420,7 +400,7 @@
                 <header class="section-head section-head--split">
                     <div>
                         <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="projects.eyebrow">Portfólio</span></p>
-                        <h2 class="section-title" id="projects-title" data-i18n="projects.title">Projetos que <em class="text-gradient">pulsam</em></h2>
+                        <h2 class="section-title" id="projects-title" data-i18n="projects.title">Projetos que <em>pulsam</em></h2>
                     </div>
                     <p class="section-sub" data-i18n="projects.sub">Novos cases em produção. Em breve, o trabalho que faz marcas pulsarem estará aqui.</p>
                 </header>
@@ -433,10 +413,12 @@
                     3. Preencha CLIENTE, CATEGORIA e ANO, e mantenha data-category com o serviço
                        (logo, identidade, trafego, social, filmmaker, drone, digital, branding, sites).
                     4. Remova a classe "project--placeholder".
+                    5. Para tirar a chamada "Sua marca pode ser o próximo case", apague o bloco <aside class="projects__cta">.
                     Edite também o selo em data-badge (ou remova project--placeholder).
                     Tamanhos disponíveis: project--large, project--tall, project--wide, project--full (ou sem modificador).
                 -->
-                <!-- Filtro por serviço (data-filter deve ser igual ao data-category dos projetos) -->
+                <!-- Filtro por serviço (data-filter deve ser igual ao data-category dos projetos).
+                     Para esconder o filtro, acrescente o atributo "hidden" nesta div. -->
                 <div class="projects__filter" role="group" aria-label="Filtrar projetos por serviço" data-i18n-attr="aria-label:projects.filterAria">
                     <button class="filter-btn" type="button" data-filter="all" aria-pressed="true" data-i18n="projects.all">Todos</button>
                     <button class="filter-btn" type="button" data-filter="logo" aria-pressed="false" data-i18n="cat.logo">Desenvolvimento de Logo</button>
@@ -576,6 +558,18 @@
                             <div><dt data-i18n="project.year">Ano</dt><dd>—</dd></div>
                         </dl>
                     </article>
+
+                    <!-- Chamada no lugar dos cartões vazios: some quando houver cases suficientes -->
+                    <aside class="projects__cta">
+                        <div class="projects__cta-text">
+                            <p class="projects__cta-kicker" data-i18n="projects.ctaKicker">Vaga aberta no portfólio</p>
+                            <h3 class="projects__cta-title" data-i18n="projects.ctaTitle">Sua marca pode ser o próximo case aqui.</h3>
+                        </div>
+                        <a href="#contato" class="btn btn--primary" data-whatsapp-link data-magnetic>
+                            <span data-i18n="btn.talk">Vamos conversar</span>
+                            <span class="btn__arrow" aria-hidden="true">→</span>
+                        </a>
+                    </aside>
                 </div>
             </div>
         </section>
@@ -618,7 +612,7 @@
             <div class="container">
                 <header class="section-head">
                     <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="pillars.eyebrow">Diferenciais</span></p>
-                    <h2 class="section-title" id="pillars-title" data-i18n="pillars.title">Por que <em class="text-gradient">Pulse?</em></h2>
+                    <h2 class="section-title" id="pillars-title" data-i18n="pillars.title">Por que <em>Pulse?</em></h2>
                 </header>
 
                 <div class="pillars__list">
@@ -697,7 +691,7 @@
             <div class="container contact__grid">
                 <div class="contact__intro">
                     <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="contact.eyebrow">Contato</span></p>
-                    <h2 class="contact__title" id="contact-title" data-i18n="contact.title">Vamos criar algo que <em class="text-gradient">pulse.</em></h2>
+                    <h2 class="contact__title" id="contact-title" data-i18n="contact.title">Vamos criar algo que <em>pulse.</em></h2>
                     <p class="contact__text" data-i18n="contact.text">Conte sobre a sua marca e o seu momento. A gente responde com o próximo passo.</p>
 
                     <!-- Canais diretos -->
