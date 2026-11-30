@@ -930,16 +930,17 @@ body:not(.is-loading) .preloader {
 .hero__character img {
     width: 100%;
     height: auto;
+    border-radius: clamp(20px, 2.2vw, 32px); /* cantos arredondados */
     /* Integra a imagem ao cenário apagando as bordas */
     -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
+        linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 88%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image:
-        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
+        linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 88%, transparent 100%);
     mask-composite: intersect;
-    filter: drop-shadow(0 30px 60px rgba(123, 32, 211, 0.4));
+    filter: drop-shadow(0 30px 60px rgba(123, 32, 211, 0.22));
 }
 
 .hero__chip {
@@ -1057,7 +1058,7 @@ body:not(.is-loading) .preloader {
 .is-loaded .hero__character img {
     opacity: 1;
     transform: none;
-    filter: blur(0) drop-shadow(0 30px 60px rgba(123, 32, 211, 0.4));
+    filter: blur(0) drop-shadow(0 30px 60px rgba(123, 32, 211, 0.22));
 }
 
 .is-loaded .hero__orbit {
