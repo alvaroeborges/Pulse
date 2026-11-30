@@ -1,0 +1,5 @@
+# Ao publicar, troque o domínio abaixo pelo endereço final do site.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.pulsecriativemkt.com.br/sitemap.xml

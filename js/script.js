@@ -3,7 +3,8 @@
    Módulos: CONFIG · UTILS · IDIOMAS · PRELOADER · MENU · MAGNETIC
             SMOOTH SCROLL · HERO (partículas + parallax)
             PARALLAX NO SCROLL · SERVIÇOS · MASCOTE · PORTFÓLIO · PILARES · LINKS
-            FORMULÁRIO · EASTER EGG
+            SERVIÇOS → WHATSAPP · WHATSAPP FLUTUANTE · COOKIES/MEDIÇÃO
+            FORMULÁRIO (+ registro Web3Forms) · EASTER EGG
    ========================================================================== */
 
 'use strict';
@@ -21,7 +22,21 @@ const CONFIG = {
     // A mensagem inicial do WhatsApp fica em js/i18n.js (chave "wa.message"), uma por idioma.
     instagram: "https://www.instagram.com/pulse.criativemkt/",
     // E-mail que recebe os contatos (botão "Enviar por e-mail" e links mailto)
-    email: "pulse.criativemkt@gmail.com"
+    email: "pulse.criativemkt@gmail.com",
+
+    // Registro dos contatos do formulário (Web3Forms, gratuito).
+    // 1. Acesse https://web3forms.com, informe o e-mail da Pulse e receba a "Access Key".
+    // 2. Cole a chave abaixo. Cada envio do formulário chega nesse e-mail,
+    //    mesmo que a pessoa desista de enviar a mensagem no WhatsApp.
+    // Vazio = o formulário continua funcionando só pelo WhatsApp/e-mail.
+    web3formsKey: "288942d7-45fa-44af-8f3d-aad26f0b8131",
+
+    // Medição (só é ativada se a pessoa aceitar os cookies).
+    // Vazio = nada é carregado e o aviso de cookies não aparece.
+    analytics: {
+        ga4: "",        // Google Analytics 4, ex.: "G-XXXXXXXXXX"
+        metaPixel: ""   // Meta Pixel (Facebook/Instagram Ads), ex.: "123456789012345"
+    }
 };
 
 
@@ -355,7 +370,8 @@ function initSmoothScroll() {
     $$('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', (event) => {
             const id = anchor.getAttribute('href');
-            if (id === '#' || id.length < 2) return;
+            // Links que viraram WhatsApp (https://wa.me/…) seguem o caminho normal
+            if (!id.startsWith('#') || id.length < 2) return;
 
             const target = document.querySelector(id);
             if (!target) return;
@@ -382,6 +398,14 @@ function initHeroParticles() {
     const canvas = $('.hero__particles');
     if (!canvas || prefersReducedMotion) return;
 
+    // Aparelhos modestos ou economia de dados: sem partículas (o Hero continua com
+    // os brilhos e a onda em CSS). Poupa bateria e deixa a rolagem mais fluida.
+    const saveData = navigator.connection?.saveData === true;
+    const lowCores = (navigator.hardwareConcurrency || 8) <= 4;
+    const lowMemory = (navigator.deviceMemory || 8) <= 4;
+    const isSmallScreen = window.matchMedia('(max-width: 767px)').matches;
+    if (saveData || (isSmallScreen && (lowCores || lowMemory))) return;
+
     const ctx = canvas.getContext('2d');
     const colors = ['255, 29, 184', '123, 32, 211', '217, 0, 168', '255, 255, 255'];
 
@@ -407,14 +431,15 @@ function initHeroParticles() {
     let height = 0;
 
     const resize = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         width = canvas.offsetWidth;
         height = canvas.offsetHeight;
+        // Partículas são pontos de luz desfocados: no celular, resolução 1x basta
+        const dpr = width < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const count = width < 768 ? 35 : 75;
+        const count = width < 768 ? 28 : 75;
         particles = Array.from({ length: count }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
@@ -448,7 +473,14 @@ function initHeroParticles() {
     const loop = createLoop(draw);
 
     resize();
-    window.addEventListener('resize', resize);
+    // No celular a barra de endereço some/aparece ao rolar e dispara "resize":
+    // só recria as partículas quando a LARGURA muda (evita o "pulo" na tela)
+    let lastWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        resize();
+    });
 
     // Só anima enquanto o Hero está visível
     new IntersectionObserver(([entry]) => (entry.isIntersecting ? loop.start() : loop.stop()))
@@ -685,6 +717,158 @@ function initLinks() {
     updateLinks();
     // A mensagem do WhatsApp muda conforme o idioma
     document.addEventListener('pulse:language', updateLinks);
+
+    // Toda conversa iniciada no WhatsApp conta como contato (Analytics/Pixel, se ativos)
+    document.addEventListener('click', (event) => {
+        if (event.target.closest('a[href^="https://wa.me/"]')) trackLead('whatsapp');
+    });
+}
+
+
+/* ==========================================================================
+   SERVIÇOS — cada serviço abre o WhatsApp com a mensagem pronta
+   ========================================================================== */
+/** Título do serviço em texto simples ("Desenvolvimento<br>de Logo" → "Desenvolvimento de Logo"). */
+const serviceName = (service) => {
+    const title = $('.service__title', service).cloneNode(true);
+    title.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
+    return title.textContent.replace(/\s+/g, ' ').trim();
+};
+
+function initServiceLinks() {
+    const update = () => {
+        $$('.service').forEach((service) => {
+            const link = $('[data-service-link]', service);
+            const name = serviceName(service);
+            link.setAttribute('aria-label', t('svc.cta').replace('{service}', name));
+            const url = getWhatsAppUrl(t('wa.service').replace('{service}', name));
+            if (!url) return; // sem número: continua levando ao formulário
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+        });
+    };
+    update();
+    document.addEventListener('pulse:language', update);
+}
+
+
+/* ==========================================================================
+   WHATSAPP FLUTUANTE — aparece depois do Hero e some no contato/rodapé
+   ========================================================================== */
+function initWhatsAppFloat() {
+    const button = $('.wa-float');
+    if (!button) return;
+
+    const hero = $('.hero');
+    const hideZones = [$('#contato'), $('.footer')].filter(Boolean);
+    const state = { pastHero: false, inHideZone: new Set() };
+
+    const render = () => {
+        button.classList.toggle('is-visible', state.pastHero && state.inHideZone.size === 0);
+    };
+
+    new IntersectionObserver(([entry]) => {
+        state.pastHero = !entry.isIntersecting;
+        render();
+    }, { rootMargin: '0px 0px -40% 0px' }).observe(hero);
+
+    // No contato e no rodapé o botão sairia por cima do formulário/links
+    const zoneObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) state.inHideZone.add(entry.target);
+            else state.inHideZone.delete(entry.target);
+        });
+        render();
+    }, { rootMargin: '0px 0px -25% 0px' });
+    hideZones.forEach((zone) => zoneObserver.observe(zone));
+}
+
+
+/* ==========================================================================
+   COOKIES (LGPD) + MEDIÇÃO (Google Analytics 4 e Meta Pixel)
+   Nada é carregado antes de a pessoa aceitar. A escolha fica salva no navegador
+   e pode ser revista em "Preferências de cookies", no rodapé.
+   ========================================================================== */
+const CONSENT_KEY = 'pulse-consent';
+const hasAnalytics = () => Boolean(CONFIG.analytics.ga4 || CONFIG.analytics.metaPixel);
+let trackingLoaded = false;
+
+function loadScript(src) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = src;
+    document.head.append(script);
+}
+
+function loadTracking() {
+    if (trackingLoaded) return;
+    trackingLoaded = true;
+    const { ga4, metaPixel } = CONFIG.analytics;
+
+    if (ga4) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function gtag() { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', ga4); // o GA4 já anonimiza o IP por padrão
+        loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`);
+    }
+
+    if (metaPixel) {
+        // Código oficial do Meta Pixel (versão legível)
+        const fbq = function fbq() {
+            if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+            else fbq.queue.push(arguments);
+        };
+        fbq.push = fbq;
+        fbq.loaded = true;
+        fbq.version = '2.0';
+        fbq.queue = [];
+        window.fbq = window._fbq = fbq;
+        loadScript('https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('init', metaPixel);
+        window.fbq('track', 'PageView');
+    }
+}
+
+/** Registra um contato (lead) nas ferramentas ativas. channel: whatsapp | email | form */
+function trackLead(channel) {
+    if (!trackingLoaded) return;
+    window.gtag?.('event', 'generate_lead', { method: channel });
+    window.fbq?.('track', 'Contact', { content_name: channel });
+}
+
+function initConsent() {
+    const banner = $('.consent');
+    const settings = $('[data-cookie-settings]');
+    if (!banner || !hasAnalytics()) return; // sem ferramentas configuradas: sem aviso
+
+    let saved = null;
+    try { saved = localStorage.getItem(CONSENT_KEY); } catch { /* modo privado */ }
+
+    const show = () => {
+        banner.hidden = false;
+        document.body.classList.add('has-consent');
+    };
+    const hide = () => {
+        banner.hidden = true;
+        document.body.classList.remove('has-consent');
+    };
+
+    $$('[data-consent]', banner).forEach((button) => button.addEventListener('click', () => {
+        const choice = button.dataset.consent; // granted | denied
+        try { localStorage.setItem(CONSENT_KEY, choice); } catch { /* modo privado */ }
+        hide();
+        if (choice === 'granted') loadTracking();
+        // Se a pessoa retirar o consentimento, recarrega para descarregar as ferramentas
+        else if (trackingLoaded) window.location.reload();
+    }));
+
+    settings.hidden = false;
+    settings.addEventListener('click', show);
+
+    if (saved === 'granted') loadTracking();
+    else if (saved !== 'denied') setTimeout(show, 1200); // aparece depois da entrada do site
 }
 
 
@@ -772,8 +956,17 @@ function initForm() {
         }
 
         const data = Object.fromEntries(new FormData(form));
+
+        // Anti-spam: o campo invisível "botcheck" só é marcado por robôs
+        if (data.botcheck) return;
+        delete data.botcheck;
+
         // Sem await antes daqui: o navegador só permite abrir a nova aba durante o clique
         const sent = sendForm(data, channel);
+        if (sent) {
+            saveLead(data, channel); // registro em segundo plano (Web3Forms)
+            trackLead(channel);
+        }
         setStatus(t(sent ? (channel === 'email' ? 'form.doneMail' : 'form.doneWa') : 'form.error'), sent ? 'success' : 'error');
     });
 }
@@ -803,6 +996,34 @@ function sendForm(data, channel) {
     }
 
     return false;
+}
+
+/**
+ * Guarda uma cópia do contato no Web3Forms (chega no e-mail da Pulse).
+ * Roda em segundo plano: mesmo que a pessoa feche o WhatsApp sem enviar,
+ * o contato não se perde. "keepalive" garante o envio ao trocar de página.
+ */
+function saveLead(data, channel) {
+    if (!CONFIG.web3formsKey) return;
+
+    fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({
+            access_key: CONFIG.web3formsKey,
+            subject: `Novo contato pelo site — ${data.nome}`,
+            from_name: 'Site Pulse Criative MKT',
+            replyto: data.email,
+            Nome: data.nome,
+            Empresa: data.empresa || '-',
+            'E-mail': data.email,
+            WhatsApp: data.whatsapp,
+            Mensagem: data.mensagem,
+            'Canal escolhido': channel === 'email' ? 'E-mail' : 'WhatsApp',
+            Idioma: currentLang.toUpperCase()
+        })
+    }).catch(() => { /* sem conexão: o contato segue pelo WhatsApp/e-mail */ });
 }
 
 
@@ -858,5 +1079,8 @@ initAvatar();
 initProjectsFilter();
 initPillars();
 initLinks();
+initServiceLinks();
+initWhatsAppFloat();
+initConsent();
 initForm();
 initEasterEgg();

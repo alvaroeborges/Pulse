@@ -30,13 +30,48 @@
     <meta name="twitter:image" content="https://www.pulsecriativemkt.com.br/assets/img/og-image.jpg">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/icons/favicon.png">
-    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
 
-    <!-- Fontes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Fontes (hospedadas no próprio site; as @font-face ficam em css/style.css) -->
+    <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Dados estruturados (SEO local): ajudam o Google a mostrar a empresa nas buscas.
+         Ao publicar, confira o domínio e acrescente a cidade em "address", logo
+         acima de "addressRegion": "addressLocality": "Nome da cidade", -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": "https://www.pulsecriativemkt.com.br/#empresa",
+        "name": "Pulse Criative MKT",
+        "alternateName": "Pulse",
+        "description": "Agência de marketing criativo: branding, identidade visual, social media, tráfego pago, filmmaker, imagens de drone e criação de sites.",
+        "url": "https://www.pulsecriativemkt.com.br/",
+        "logo": "https://www.pulsecriativemkt.com.br/assets/img/pulse-logo.png",
+        "image": "https://www.pulsecriativemkt.com.br/assets/img/og-image.jpg",
+        "telephone": "+55-34-99133-8144",
+        "email": "pulse.criativemkt@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "MG",
+            "addressCountry": "BR"
+        },
+        "areaServed": { "@type": "Country", "name": "Brasil" },
+        "sameAs": ["https://www.instagram.com/pulse.criativemkt/"],
+        "knowsAbout": ["Marketing digital", "Branding", "Identidade visual", "Desenvolvimento de logo", "Social media", "Tráfego pago", "Filmmaker", "Imagens de drone", "Criação de sites"],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+55-34-99133-8144",
+            "contactType": "sales",
+            "availableLanguage": ["Portuguese", "English", "Spanish"]
+        }
+    }
+    </script>
 
     <!-- Imagem principal do Hero carregada com prioridade -->
     <link rel="preload" as="image" href="assets/img/pulse-girl.webp" imagesrcset="assets/img/pulse-girl.webp 767w, assets/img/pulse-girl@2x.webp 1534w, assets/img/pulse-girl@3x.webp 2301w" imagesizes="(max-width: 1023px) min(78vw, 460px), (min-width: 1440px) 700px, 640px" type="image/webp">
@@ -52,9 +87,9 @@
         <div class="preloader__symbol">
             <span class="pulse-ring"></span>
             <span class="pulse-ring pulse-ring--delay"></span>
-            <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="84px" alt="" width="294" height="287">
+            <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="84px" alt="" width="400" height="391">
         </div>
-        <span class="preloader__text">PULSE</span>
+        <img class="preloader__word" src="assets/img/pulse-wordmark.webp" srcset="assets/img/pulse-wordmark.webp 300w, assets/img/pulse-wordmark@2x.webp 600w, assets/img/pulse-wordmark@3x.webp 1200w" sizes="120px" alt="" width="300" height="33">
     </div>
 
     <!-- Gradiente compartilhado pelos ícones sociais (Instagram / WhatsApp) -->
@@ -72,9 +107,9 @@
     <header class="header">
         <a href="#inicio" class="logo" aria-label="Pulse Criative MKT — voltar ao início" data-i18n-attr="aria-label:logo.aria" data-logo>
             <span class="logo__symbol">
-                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="40px" alt="" width="294" height="287">
+                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="40px" alt="" width="400" height="391">
             </span>
-            <span class="logo__word">PULSE</span>
+            <img class="logo__word" src="assets/img/pulse-wordmark.webp" srcset="assets/img/pulse-wordmark.webp 300w, assets/img/pulse-wordmark@2x.webp 600w, assets/img/pulse-wordmark@3x.webp 1200w" sizes="150px" alt="" width="300" height="33">
         </a>
 
         <!-- Menu: horizontal no topo (desktop), fullscreen (mobile) -->
@@ -113,15 +148,14 @@
             </div>
             <a href="https://www.instagram.com/pulse.criativemkt/" class="social-btn social-btn--sm" target="_blank" rel="noopener" data-instagram aria-label="Instagram da Pulse (@pulse.criativemkt)" data-i18n-attr="aria-label:ig.aria">
                 <svg class="social-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <rect x="3" y="3" width="18" height="18" rx="5.5"/>
-                    <circle cx="12" cy="12" r="4.2"/>
-                    <circle class="social-btn__dot" cx="17.3" cy="6.7" r="1.1"/>
+                    <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25"/>
+                    <circle cx="12" cy="12" r="4.35"/>
+                    <circle class="social-btn__dot" cx="17.45" cy="6.55" r="1.2"/>
                 </svg>
             </a>
             <a href="#contato" class="social-btn social-btn--sm" data-whatsapp-link aria-label="Fale com a Pulse pelo WhatsApp" data-i18n-attr="aria-label:wa.aria">
-                <svg class="social-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2.5 21.5Z"/>
-                    <path d="M9.1 8.4c.3-.4.6-.5 1-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.5c.2-.2.4-.2.7-.1l1.6.7c.3.1.4.3.4.5v.4c0 .4-.2.7-.5.9-.6.4-1.4.5-2.2.3-2.4-.6-4.3-2.5-4.9-4.9-.2-.8-.1-1.6.4-2.2Z"/>
+                <svg class="social-btn__icon social-btn__icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
                 </svg>
             </a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
@@ -230,7 +264,7 @@
                 <div class="about__symbol" aria-hidden="true" data-parallax="-0.08">
                     <span class="pulse-ring"></span>
                     <span class="pulse-ring pulse-ring--delay"></span>
-                    <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(140px, 22vw, 320px)" alt="" width="294" height="287" loading="lazy" decoding="async">
+                    <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="clamp(140px, 22vw, 320px)" alt="" width="400" height="391" loading="lazy" decoding="async">
                 </div>
 
                 <div class="about__lead">
@@ -259,59 +293,59 @@
                 </header>
 
                 <div class="services__list">
-                    <article class="service" tabindex="0" data-service="1">
+                    <article class="service" data-service="1">
                         <span class="service__num">01</span>
                         <h3 class="service__title" data-i18n="s1.title">Desenvolvimento<br>de Logo</h3>
                         <p class="service__desc" data-i18n="s1.desc">Criação de logos únicos e memoráveis, que traduzem a essência da sua marca em um símbolo.</p>
-                        <span class="service__arrow" aria-hidden="true">↗</span>
+                        <a class="service__link" href="#contato" data-service-link><span class="service__arrow" aria-hidden="true">↗</span></a>
                     </article>
-                    <article class="service" tabindex="0" data-service="2">
+                    <article class="service" data-service="2">
                         <span class="service__num">02</span>
                         <h3 class="service__title" data-i18n="s2.title">Identidade<br>Visual</h3>
                         <p class="service__desc" data-i18n="s2.desc">Desenvolvimento de identidade visual: cores, tipografia e elementos organizados em um sistema coerente para todos os pontos de contato.</p>
-                        <span class="service__arrow" aria-hidden="true">↗</span>
+                        <a class="service__link" href="#contato" data-service-link><span class="service__arrow" aria-hidden="true">↗</span></a>
                     </article>
-                    <article class="service" tabindex="0" data-service="3">
+                    <article class="service" data-service="3">
                         <span class="service__num">03</span>
                         <h3 class="service__title" data-i18n="s3.title">Tráfego<br>Pago</h3>
                         <p class="service__desc" data-i18n="s3.desc">Campanhas orientadas por dados para ampliar alcance, gerar oportunidades e acelerar resultados.</p>
-                        <span class="service__arrow" aria-hidden="true">↗</span>
+                        <a class="service__link" href="#contato" data-service-link><span class="service__arrow" aria-hidden="true">↗</span></a>
                     </article>
-                    <article class="service" tabindex="0" data-service="4">
+                    <article class="service" data-service="4">
                         <span class="service__num">04</span>
                         <h3 class="service__title" data-i18n="s4.title">Social<br>Media</h3>
                         <p class="service__desc" data-i18n="s4.desc">Conteúdo estratégico, direção criativa e presença digital pensada para gerar conexão e relevância.</p>
-                        <span class="service__arrow" aria-hidden="true">↗</span>
+                        <a class="service__link" href="#contato" data-service-link><span class="service__arrow" aria-hidden="true">↗</span></a>
                     </article>
-                    <article class="service" tabindex="0" data-service="5">
+                    <article class="service" data-service="5">
                         <span class="service__num">05</span>
                         <h3 class="service__title" data-i18n="s5.title">Filmmaker</h3>
                         <p class="service__desc" data-i18n="s5.desc">Vídeos criativos para campanhas, redes sociais e conteúdos institucionais que contam a história da sua marca.</p>
-                        <span class="service__arrow" aria-hidden="true">↗</span>
+                        <a class="service__link" href="#contato" data-service-link><span class="service__arrow" aria-hidden="true">↗</span></a>
                     </article>
-                    <article class="service" tabindex="0" data-service="6">
+                    <article class="service" data-service="6">
                         <span class="service__num">06</span>
                         <h3 class="service__title" data-i18n="s6.title">Imagens<br>de Drone</h3>
                         <p class="service__desc" data-i18n="s6.desc">Fotos e vídeos aéreos que mostram sua marca, seu espaço ou seu evento de um ângulo impactante.</p>
-                        <span class="service__arrow" aria-hidden="true">↗</span>
+                        <a class="service__link" href="#contato" data-service-link><span class="service__arrow" aria-hidden="true">↗</span></a>
                     </article>
-                    <article class="service" tabindex="0" data-service="7">
+                    <article class="service" data-service="7">
                         <span class="service__num">07</span>
                         <h3 class="service__title" data-i18n="s7.title">Marketing<br>Digital</h3>
                         <p class="service__desc" data-i18n="s7.desc">Estratégias digitais integradas para atrair, engajar e converter o público certo.</p>
-                        <span class="service__arrow" aria-hidden="true">↗</span>
+                        <a class="service__link" href="#contato" data-service-link><span class="service__arrow" aria-hidden="true">↗</span></a>
                     </article>
-                    <article class="service" tabindex="0" data-service="8">
+                    <article class="service" data-service="8">
                         <span class="service__num">08</span>
                         <h3 class="service__title" data-i18n="s8.title">Branding</h3>
                         <p class="service__desc" data-i18n="s8.desc">Construção de identidade, posicionamento e presença visual para marcas que querem ser reconhecidas.</p>
-                        <span class="service__arrow" aria-hidden="true">↗</span>
+                        <a class="service__link" href="#contato" data-service-link><span class="service__arrow" aria-hidden="true">↗</span></a>
                     </article>
-                    <article class="service" tabindex="0" data-service="9">
+                    <article class="service" data-service="9">
                         <span class="service__num">09</span>
                         <h3 class="service__title" data-i18n="s9.title">Web<br>Sites</h3>
                         <p class="service__desc" data-i18n="s9.desc">Sites modernos, rápidos e responsivos, pensados para apresentar sua marca e gerar oportunidades.</p>
-                        <span class="service__arrow" aria-hidden="true">↗</span>
+                        <a class="service__link" href="#contato" data-service-link><span class="service__arrow" aria-hidden="true">↗</span></a>
                     </article>
                 </div>
             </div>
@@ -319,7 +353,7 @@
             <!-- Elemento que segue o mouse ao passar pelos serviços (desktop) -->
             <div class="service-preview" aria-hidden="true">
                 <div class="service-preview__inner">
-                    <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="260px" alt="" width="294" height="287" loading="lazy" decoding="async">
+                    <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="260px" alt="" width="400" height="391" loading="lazy" decoding="async">
                     <span class="service-preview__label">01</span>
                 </div>
             </div>
@@ -420,7 +454,7 @@
                     <article class="project project--large project--placeholder" data-category="logo">
                         <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--a" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="clamp(60px, 8vw, 120px)" alt="" width="400" height="391" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -434,7 +468,7 @@
                     <article class="project project--tall project--placeholder" data-category="identidade">
                         <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--b" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="clamp(60px, 8vw, 120px)" alt="" width="400" height="391" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -448,7 +482,7 @@
                     <article class="project project--placeholder" data-category="trafego">
                         <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--c" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="clamp(60px, 8vw, 120px)" alt="" width="400" height="391" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -462,7 +496,7 @@
                     <article class="project project--wide project--placeholder" data-category="social">
                         <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--d" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="clamp(60px, 8vw, 120px)" alt="" width="400" height="391" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -476,7 +510,7 @@
                     <article class="project project--large project--placeholder" data-category="filmmaker">
                         <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--b" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="clamp(60px, 8vw, 120px)" alt="" width="400" height="391" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -490,7 +524,7 @@
                     <article class="project project--tall project--placeholder" data-category="drone">
                         <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--a" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="clamp(60px, 8vw, 120px)" alt="" width="400" height="391" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -504,7 +538,7 @@
                     <article class="project project--placeholder" data-category="digital">
                         <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--d" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="clamp(60px, 8vw, 120px)" alt="" width="400" height="391" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -518,7 +552,7 @@
                     <article class="project project--wide project--placeholder" data-category="branding">
                         <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--c" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="clamp(60px, 8vw, 120px)" alt="" width="400" height="391" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -532,7 +566,7 @@
                     <article class="project project--full project--placeholder" data-category="sites">
                         <div class="project__media" data-badge="EM BREVE" data-i18n-attr="data-badge:project.badge">
                             <div class="project__placeholder project__placeholder--a" data-parallax-media>
-                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 294w, assets/img/pulse-symbol@2x.webp 588w, assets/img/pulse-symbol@3x.webp 882w" sizes="clamp(60px, 8vw, 120px)" alt="" width="294" height="287" loading="lazy" decoding="async">
+                                <img src="assets/img/pulse-symbol.webp" srcset="assets/img/pulse-symbol.webp 400w, assets/img/pulse-symbol@2x.webp 800w, assets/img/pulse-symbol@3x.webp 1200w" sizes="clamp(60px, 8vw, 120px)" alt="" width="400" height="391" loading="lazy" decoding="async">
                                 <span data-i18n="project.soon">Projeto em breve</span>
                             </div>
                         </div>
@@ -710,13 +744,15 @@
                         <span class="field__error" aria-live="polite"></span>
                     </div>
 
+                    <!-- Anti-spam: campo invisível. Pessoas não veem; robôs preenchem e o envio é descartado. -->
+                    <input type="checkbox" name="botcheck" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                     <div class="form__footer field--full">
                         <p class="form__hint" data-i18n="form.hint">Escolha por onde enviar:</p>
                         <div class="form__actions">
                             <button type="submit" class="btn btn--primary btn--channel" data-channel="whatsapp" data-magnetic>
-                                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2.5 21.5Z"/>
-                                    <path d="M9.1 8.4c.3-.4.6-.5 1-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.5c.2-.2.4-.2.7-.1l1.6.7c.3.1.4.3.4.5v.4c0 .4-.2.7-.5.9-.6.4-1.4.5-2.2.3-2.4-.6-4.3-2.5-4.9-4.9-.2-.8-.1-1.6.4-2.2Z"/>
+                                <svg class="btn__icon btn__icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
                                 </svg>
                                 <span class="btn__text" data-i18n="form.sendWa">Enviar pelo WhatsApp</span>
                             </button>
@@ -729,7 +765,7 @@
                             </button>
                         </div>
                         <p class="form__status" role="status" aria-live="polite"></p>
-                        <p class="form__privacy" data-i18n="form.privacy">Seus dados são usados apenas para responder ao seu contato. Não compartilhamos com ninguém.</p>
+                        <p class="form__privacy" data-i18n="form.privacy">Seus dados são usados apenas para responder ao seu contato. Não vendemos nem compartilhamos com terceiros para publicidade. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
                     </div>
                 </form>
             </div>
@@ -739,8 +775,11 @@
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
         <div class="container">
-            <p class="footer__word" aria-hidden="true" data-logo>PULSE</p>
-            <p class="footer__services" data-i18n="footer.services">Marketing Criativo • Branding • Social Media • Tráfego Pago</p>
+            <div class="footer__brand" data-logo>
+                <span class="footer__glow" aria-hidden="true"></span>
+                <img class="footer__logo" src="assets/img/pulse-logo.webp" srcset="assets/img/pulse-logo.webp 800w, assets/img/pulse-logo@2x.webp 1600w, assets/img/pulse-logo@3x.webp 2400w" sizes="clamp(240px, 38vw, 600px)" alt="Pulse — Marketing • Conteúdo • Resultados" data-i18n-attr="alt:footer.logoAlt" width="800" height="388" loading="lazy" decoding="async">
+            </div>
+            
 
             <div class="footer__bottom">
                 <ul class="footer__links">
@@ -751,10 +790,33 @@
                 </ul>
                 <a class="footer__handle" href="https://www.instagram.com/pulse.criativemkt/" target="_blank" rel="noopener" data-instagram>@pulse.criativemkt</a>
                 <p class="footer__copy">PULSE © 2026</p>
+                <p class="footer__legal">
+                    <a href="privacidade.html" data-i18n="footer.privacy">Política de Privacidade</a>
+                    <button type="button" class="footer__cookies" data-cookie-settings hidden data-i18n="footer.cookies">Preferências de cookies</button>
+                </p>
                 <p class="footer__slogan" data-i18n="slogan">FAÇA SUA MARCA PULSAR.</p>
             </div>
         </div>
     </footer>
+
+    <!-- Botão flutuante do WhatsApp (aparece depois do Hero) -->
+    <a href="#contato" class="wa-float" data-whatsapp-link aria-label="Fale com a Pulse pelo WhatsApp" data-i18n-attr="aria-label:wa.aria">
+        <span class="wa-float__ring" aria-hidden="true"></span>
+        <svg class="wa-float__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+        </svg>
+        <span class="wa-float__label" data-i18n="wa.float">Fale com a gente</span>
+    </a>
+
+    <!-- Aviso de cookies (LGPD). Só aparece se houver Pixel/Analytics configurado em js/script.js -->
+    <div class="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+        <p class="consent__title" id="consent-title" data-i18n="consent.title">Sua privacidade importa</p>
+        <p class="consent__text" id="consent-text" data-i18n="consent.text">Usamos cookies de medição (Google Analytics e Meta Pixel) para entender o que funciona no site e melhorar nossos anúncios. Eles só são ativados com a sua permissão. <a href="privacidade.html">Saiba mais</a>.</p>
+        <div class="consent__actions">
+            <button type="button" class="btn btn--ghost consent__btn" data-consent="denied" data-i18n="consent.deny">Recusar</button>
+            <button type="button" class="btn btn--primary consent__btn" data-consent="granted" data-i18n="consent.accept">Aceitar</button>
+        </div>
+    </div>
 
     <!-- Toast (usado no easter egg) -->
     <div class="toast" role="status" aria-live="polite"></div>

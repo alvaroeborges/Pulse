@@ -5,19 +5,24 @@ Site institucional da **Pulse Criative MKT**, feito só com **HTML5, CSS3 e Java
 ```text
 Pulse/
 ├── index.html            → estrutura e textos do site
+├── privacidade.html      → Política de Privacidade (LGPD)
+├── robots.txt / sitemap.xml / site.webmanifest → SEO e ícones do app
 ├── css/style.css         → todo o visual (organizado por seções)
 ├── js/i18n.js            → traduções em inglês e espanhol
 ├── js/script.js          → interações + CONFIG (WhatsApp, Instagram, e-mail)
 ├── assets/
+│   ├── fonts/            → Manrope e Unbounded (hospedadas no site, sem Google Fonts)
 │   ├── img/
 │   │   ├── pulse-girl.webp / .png     → personagem do Hero
 │   │   ├── pulse-avatar.webp / .png   → mascote
 │   │   ├── pulse-symbol.webp / .png   → símbolo "P" com fundo transparente
-│   │   ├── pulse-logo.webp / .png     → logo completo (usado no Open Graph)
-│   │   └── originais/                 → arquivos originais enviados
+│   │   ├── pulse-logo.webp (@2x/@3x) / .png → logo completo (rodapé)
+│   │   ├── pulse-wordmark.webp (@2x/@3x)    → palavra "PULSE" oficial (cabeçalho e preloader)
+│   │   └── originais/                 → arquivos originais em resolução máxima (Logo.PNG, Simbolo.PNG)
 │   └── icons/
-│       ├── favicon.png
-│       └── apple-touch-icon.png
+│       ├── favicon.ico / favicon-32.png / favicon.png
+│       ├── apple-touch-icon.png
+│       └── icon-192.png / icon-512.png / icon-maskable-512.png (usados em site.webmanifest)
 └── README.md
 ```
 
@@ -46,7 +51,12 @@ const whatsappNumber = "5534991338144"; // (34) 99133-8144
 const CONFIG = {
     whatsapp: whatsappNumber,
     instagram: "https://www.instagram.com/pulse.criativemkt/",
-    email: "pulse.criativemkt@gmail.com"
+    email: "pulse.criativemkt@gmail.com",
+    web3formsKey: "",            // registro dos contatos do formulário
+    analytics: {
+        ga4: "",                 // Google Analytics 4 ("G-XXXXXXXXXX")
+        metaPixel: ""            // Meta Pixel ("123456789012345")
+    }
 };
 ```
 
@@ -55,6 +65,9 @@ const CONFIG = {
 | **WhatsApp** | `whatsappNumber` | Já configurado com (34) 99133-8144. O ícone do topo, o CTA "Vamos conversar" e o link do rodapé abrem o WhatsApp. Se ficar vazio, esses botões levam ao formulário de contato. |
 | Mensagem inicial do WhatsApp | `js/i18n.js`, chave `wa.message` (uma por idioma) | Texto que já vem preenchido na conversa. |
 | **Instagram** | `CONFIG.instagram` | Atualiza todos os links marcados com `data-instagram`. Para trocar o texto `@pulse.criativemkt`, edite o `index.html`. |
+| **Registro dos contatos** | `CONFIG.web3formsKey` | Crie a chave grátis em [web3forms.com](https://web3forms.com) com o e-mail da Pulse. Cada envio do formulário chega nesse e-mail, mesmo se a pessoa desistir no WhatsApp. Vazio = desativado. |
+| **Google Analytics / Meta Pixel** | `CONFIG.analytics` | Cole os IDs. O aviso de cookies (LGPD) passa a aparecer, e as ferramentas só carregam se a pessoa aceitar. Contatos (formulário e cliques no WhatsApp) viram o evento `generate_lead` no GA4 e `Contact` no Pixel. Vazio = nada é carregado e o aviso não aparece. |
+| Mensagem dos serviços | `js/i18n.js`, chave `wa.service` | Cada serviço abre o WhatsApp com "Quero saber mais sobre {serviço}". |
 | **E-mail** | `CONFIG.email` | Já configurado com pulse.criativemkt@gmail.com. Usado pelo botão "Enviar por e-mail" e por todos os links marcados com `data-email-link` (menu, contato, rodapé). Para trocar o texto exibido, edite o `index.html`. |
 
 ### Como o formulário envia
@@ -67,6 +80,14 @@ O formulário tem **dois botões** (`data-channel` no `index.html`). Depois da v
 Os dados continuam no formulário depois do clique, caso a pessoa volte sem enviar.
 
 A validação (nome, e-mail, WhatsApp com DDD e mensagem com no mínimo 10 caracteres) fica em `initForm()`, no objeto `rules`.
+
+---
+
+### Antes de publicar
+
+- Troque `https://www.pulsecriativemkt.com.br` pelo domínio final em `index.html` (canonical, Open Graph e dados estruturados), `privacidade.html`, `robots.txt` e `sitemap.xml`.
+- Em `index.html`, nos dados estruturados (`application/ld+json`), acrescente a cidade (`addressLocality`).
+- Revise `privacidade.html` (de preferência com um advogado) e preencha o CNPJ, se houver.
 
 ---
 
