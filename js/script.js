@@ -558,55 +558,6 @@ function initScrollParallax() {
 
 
 /* ==========================================================================
-   SERVIÇOS — prévia que acompanha o mouse
-   ========================================================================== */
-function initServices() {
-    if (!hasFinePointer || prefersReducedMotion) return;
-
-    const preview = $('.service-preview');
-    const inner = $('.service-preview__inner', preview);
-    const label = $('.service-preview__label', preview);
-    // Gradientes da prévia (repetem em ciclo se houver mais serviços)
-    const backgrounds = [
-        'linear-gradient(135deg, #7B20D3, #D900A8)',
-        'linear-gradient(160deg, #3A0B55, #FF1DB8)',
-        'linear-gradient(135deg, #D900A8, #FF1DB8 60%, #7B20D3)',
-        'linear-gradient(200deg, #7B20D3, #3A0B55 60%, #D900A8)'
-    ];
-    const position = { x: 0, y: 0 };
-    let active = false;
-
-    // Segue o mouse só enquanto a prévia está ativa
-    const loop = createLoop(() => {
-        position.x = lerp(position.x, mouse.clientX + 140, 0.12);
-        position.y = lerp(position.y, mouse.clientY, 0.12);
-        preview.style.transform = `translate3d(${position.x}px, ${position.y}px, 0)`;
-        return active;
-    });
-
-    $$('.service').forEach((service) => {
-        service.addEventListener('pointerenter', () => {
-            const id = Number(service.dataset.service);
-            inner.style.setProperty('--preview-bg', backgrounds[(id - 1) % backgrounds.length]);
-            label.textContent = String(id).padStart(2, '0');
-            if (!preview.classList.contains('is-visible')) {
-                // Surge já na posição do mouse (sem "voar" de onde estava)
-                position.x = mouse.clientX + 140;
-                position.y = mouse.clientY;
-            }
-            preview.classList.add('is-visible');
-            active = true;
-            loop.start();
-        });
-        service.addEventListener('pointerleave', () => {
-            preview.classList.remove('is-visible');
-            active = false;
-        });
-    });
-}
-
-
-/* ==========================================================================
    MASCOTE — acompanha o mouse e o scroll
    ========================================================================== */
 function initAvatar() {
@@ -1074,7 +1025,6 @@ initSmoothScroll();
 initHeroParticles();
 initHeroParallax();
 initScrollParallax();
-initServices();
 initAvatar();
 initProjectsFilter();
 initPillars();
