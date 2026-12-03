@@ -29,7 +29,7 @@ const CONFIG = {
     // 2. Cole a chave abaixo. Cada envio do formulário chega nesse e-mail,
     //    mesmo que a pessoa desista de enviar a mensagem no WhatsApp.
     // Vazio = o formulário continua funcionando só pelo WhatsApp/e-mail.
-    web3formsKey: "288942d7-45fa-44af-8f3d-aad26f0b8131",
+    web3formsKey: "8f08bbce-c5b4-484c-844d-b7ef741398fd",
 
     // Medição (só é ativada se a pessoa aceitar os cookies).
     // Vazio = nada é carregado e o aviso de cookies não aparece.
